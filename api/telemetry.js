@@ -47,16 +47,22 @@ export default async function handler(req, res) {
     if (key) {
       cmds.push(['INCR', `sked:${key}`]);
     }
-    if (batch) {
-      cmds.push(['INCR', `sked:batch_${batch}`]);
-    }
-    if (dept) {
-      cmds.push(['INCR', `sked:dept_${dept}`]);
-    }
+
     if (deviceId) {
+      // Idempotent device sets
       cmds.push(['SADD', 'sked:unique_devices', deviceId]);
       cmds.push(['SADD', `sked:dau_${today}`, deviceId]);
       cmds.push(['EXPIRE', `sked:dau_${today}`, '604800']); // 7 days retention
+
+      if (batch) {
+        cmds.push(['SADD', `sked:batch_set_${batch}`, deviceId]);
+      }
+      if (dept) {
+        cmds.push(['SADD', `sked:dept_set_${dept}`, deviceId]);
+      }
+    } else {
+      if (batch) cmds.push(['INCR', `sked:batch_${batch}`]);
+      if (dept) cmds.push(['INCR', `sked:dept_${dept}`]);
     }
 
     if (cmds.length > 0) {
@@ -75,30 +81,56 @@ export default async function handler(req, res) {
     ['SCARD', `sked:dau_${today}`],
     ['GET', `sked:dau_${today}`],
     ['GET', `sked:syncs_${today}`],
+    // Cohorts
+    ['SCARD', 'sked:batch_set_2026'],
     ['GET', 'sked:batch_2026'],
+    ['SCARD', 'sked:batch_set_2025'],
     ['GET', 'sked:batch_2025'],
+    ['SCARD', 'sked:batch_set_2024'],
     ['GET', 'sked:batch_2024'],
+    ['SCARD', 'sked:batch_set_2023'],
     ['GET', 'sked:batch_2023'],
+    ['SCARD', 'sked:batch_set_other'],
     ['GET', 'sked:batch_other'],
+    // Departments
+    ['SCARD', 'sked:dept_set_cse'],
     ['GET', 'sked:dept_cse'],
+    ['SCARD', 'sked:dept_set_mgmt'],
     ['GET', 'sked:dept_mgmt'],
+    ['SCARD', 'sked:dept_set_ece'],
     ['GET', 'sked:dept_ece'],
+    ['SCARD', 'sked:dept_set_mech'],
     ['GET', 'sked:dept_mech'],
+    ['SCARD', 'sked:dept_set_bio'],
     ['GET', 'sked:dept_bio'],
+    ['SCARD', 'sked:dept_set_pharma'],
     ['GET', 'sked:dept_pharma'],
+    ['SCARD', 'sked:dept_set_law'],
     ['GET', 'sked:dept_law'],
+    ['SCARD', 'sked:dept_set_design'],
     ['GET', 'sked:dept_design'],
+    ['SCARD', 'sked:dept_set_other'],
     ['GET', 'sked:dept_other']
   ]);
 
   const [
-    uniqueSetCount,
-    installsKeyCount,
-    dauSetCount,
-    dauKeyCount,
+    uniqueSetCount, installsKeyCount,
+    dauSetCount, dauKeyCount,
     widgetSyncs,
-    b2026, b2025, b2024, b2023, bOther,
-    dCse, dMgmt, dEce, dMech, dBio, dPharma, dLaw, dDesign, dOther
+    b2026Set, b2026Key,
+    b2025Set, b2025Key,
+    b2024Set, b2024Key,
+    b2023Set, b2023Key,
+    bOtherSet, bOtherKey,
+    dCseSet, dCseKey,
+    dMgmtSet, dMgmtKey,
+    dEceSet, dEceKey,
+    dMechSet, dMechKey,
+    dBioSet, dBioKey,
+    dPharmaSet, dPharmaKey,
+    dLawSet, dLawKey,
+    dDesignSet, dDesignKey,
+    dOtherSet, dOtherKey
   ] = pipelineResults;
 
   const totalInstalls = Number(uniqueSetCount) || Number(installsKeyCount) || 0;
@@ -108,20 +140,20 @@ export default async function handler(req, res) {
     totalInstalls,
     dauToday,
     widgetSyncsToday: Number(widgetSyncs) || 0,
-    batch2026: Number(b2026) || 0,
-    batch2025: Number(b2025) || 0,
-    batch2024: Number(b2024) || 0,
-    batch2023: Number(b2023) || 0,
-    batchOther: Number(bOther) || 0,
-    deptCse: Number(dCse) || 0,
-    deptMgmt: Number(dMgmt) || 0,
-    deptEce: Number(dEce) || 0,
-    deptMech: Number(dMech) || 0,
-    deptBio: Number(dBio) || 0,
-    deptPharma: Number(dPharma) || 0,
-    deptLaw: Number(dLaw) || 0,
-    deptDesign: Number(dDesign) || 0,
-    deptOther: Number(dOther) || 0,
+    batch2026: Number(b2026Set) || Number(b2026Key) || 0,
+    batch2025: Number(b2025Set) || Number(b2025Key) || 0,
+    batch2024: Number(b2024Set) || Number(b2024Key) || 0,
+    batch2023: Number(b2023Set) || Number(b2023Key) || 0,
+    batchOther: Number(bOtherSet) || Number(bOtherKey) || 0,
+    deptCse: Number(dCseSet) || Number(dCseKey) || 0,
+    deptMgmt: Number(dMgmtSet) || Number(dMgmtKey) || 0,
+    deptEce: Number(dEceSet) || Number(dEceKey) || 0,
+    deptMech: Number(dMechSet) || Number(dMechKey) || 0,
+    deptBio: Number(dBioSet) || Number(dBioKey) || 0,
+    deptPharma: Number(dPharmaSet) || Number(dPharmaKey) || 0,
+    deptLaw: Number(dLawSet) || Number(dLawKey) || 0,
+    deptDesign: Number(dDesignSet) || Number(dDesignKey) || 0,
+    deptOther: Number(dOtherSet) || Number(dOtherKey) || 0,
     isLive: Boolean(kvUrl && kvToken)
   });
 }
