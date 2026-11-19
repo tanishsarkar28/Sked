@@ -6,13 +6,13 @@
 
 <p align="center">
   <strong>Never Miss A Class Again</strong><br/>
-  Real-time class schedule, live departures widget, exam countdown radar, zero LPU Touch conflicts, and pure relaxation on Sundays.<br/>
+  Real-time class schedule, live departures widget, exam countdown radar, instant hostel leave gatepass, zero LPU Touch conflicts, and pure relaxation on Sundays.<br/>
   100% on-device. Zero SaaS clutter. Zero tracking.
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Platform-Android%20%7C%20iOS-FF6B1A?style=for-the-badge&logo=android&logoColor=white" />
-  <img src="https://img.shields.io/badge/Version-1.1.0-FF6B1A?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Version-1.6.4%20(Build%2035)-FF6B1A?style=for-the-badge" />
   <img src="https://img.shields.io/badge/Privacy-100%25%20On--Device-22C55E?style=for-the-badge&logo=shieldcheck&logoColor=white" />
   <img src="https://img.shields.io/badge/Website-sked--gold.vercel.app-FF6B1A?style=for-the-badge" />
 </p>
@@ -25,11 +25,24 @@
 Inspired by European airport departures boards. Shows ongoing, upcoming, and finished classes with real-time **NOW.** live spotlight, room numbers, and teacher details with clean color indicators (`ON GOING` in green, `UPCOMING` in blue, and `OVER` in muted grey).
 
 ### 🎯 Exam Timetable & Seating Radar (MTE & ETE)
-Never get caught unprepared. Tracks all Mid Term (MTE) and End Term (ETE) examinations synchronized with the new `studentums.lpu.in` portal. Includes:
+Never get caught unprepared. Tracks all Mid Term (MTE) and End Term (ETE) examinations synchronized with the modern `studentums.lpu.in` portal. Includes:
 - **Hero Exam Radar**: Highlights your very next exam with a live countdown badge (`IN 11 DAYS`).
 - **Complete Timing & Reporting Alerts**: Exact exam windows and mandatory reporting times (e.g. `Report 12:00 PM`).
 - **Seating & Room Allocations**: Displays room and desk assignments as soon as they are released.
 - **Fast Filter Chips**: Toggle between `ALL`, `UPCOMING`, and `OVER` exam views.
+
+### 🎫 Hostel Leave & Instant Gate Pass Engine
+Bypass the agonizingly slow UMS leave portal with a native on-device submission and slip generator:
+- **1-Tap Leave Application**: Quick-select reason, dates, and submit directly to UMS with zero captcha lag.
+- **Live Gate Pass Barcode**: Generates official scannable Code-128 turnstile barcodes for seamless campus exit and entry.
+- **Offline Verified Slip View**: Displays the approved hostel leave slip even without an active internet connection.
+- **Biometric Protection**: Optional fingerprint/face unlock security before displaying sensitive leave credentials.
+
+### 📊 Real-Time Fleet Telemetry & Student Demographics
+Privacy-first, anonymous telemetry powered by Upstash Redis on Vercel Edge:
+- **Live Metrics**: Total active installs, Daily Active Users (DAU), and Glance home widget background refresh ticks.
+- **Student Demographics Radar**: Real-time distribution across student cohorts (Batch 2026 1st Year through Batch 2023 4th Year & Postgraduates) and degree streams (Computer Science, Business, Electrical, Mechanical, Biotech, Pharma, Law, Design).
+- **Executive System Console**: Built-in on-device diagnostics console with active node hardware and cache telemetry.
 
 ### 🛡️ LPU Touch Compatible (Zero Session Conflict)
 Pure Web UMS timetable scraping with zero mobile webservice calls. Keeps your official **LPU Touch** mobile app permanently logged in without single-device session invalidations.
@@ -41,10 +54,10 @@ Sundays are meant for relaxing. The widget automatically strips all academic str
 No third-party cloud servers, external proxies, or credential harvesting. All UMS authentication and HTML parsing happens directly inside your phone's secure sandboxed storage.
 
 ### 📴 100% Offline Ready
-UMS servers crash during 8:30 AM – 9:30 AM peak rush hours. Sked keeps your complete weekly timetable and datesheet cached locally so you never miss your class or exam room.
+UMS servers crash during 8:30 AM – 9:30 AM peak rush hours. Sked keeps your complete weekly timetable, exam datesheet, and leave pass cached locally so you never miss your class or turnstile.
 
-### 🔄 In-App OTA Updates (Android)
-Automatic update detection linked to the Sked website. When a new version is uploaded, the app detects it and prompts the user with a single-tap update flow — download, install, done.
+### 🔄 In-App OTA Updates (Android & iOS)
+Automatic background update detection linked to the Sked website. When a new version is uploaded, the app detects it and prompts the user with a single-tap update flow — download, install, done.
 
 ---
 
@@ -53,13 +66,22 @@ Automatic update detection linked to the Sked website. When a new version is upl
 ```
 Sked/
 ├── sked-android/          Native Android app (Primary — Kotlin + Jetpack Compose)
-│   ├── MainActivity.kt          Dashboard, Login, Class Cards, Update Dialog
+│   ├── MainActivity.kt          Dashboard, Login, Class Cards, Update Dialog, SSO Bridge
 │   ├── TimetableParser.kt       On-device HTML timetable extractor (no server needed)
 │   ├── AboutDeveloperDialog.kt  Developer info + manual update check
-│   ├── AppUpdateManager.kt      OTA update manager (fetch, download, install)
 │   ├── exam/
 │   │   ├── ExamParser.kt        Datesheet & seating plan extractor (studentums & classic)
 │   │   └── ExamScreen.kt        Exam Radar hero card, countdown chips, and MTE/ETE lists
+│   ├── leave/
+│   │   ├── LeaveScreen.kt       Leave history & 1-tap application sheet
+│   │   ├── LeaveSlipScreen.kt   Live digital gate pass & verified slip renderer
+│   │   ├── LeaveSubmitEngine.kt Direct on-device UMS form submission engine
+│   │   ├── LeaveParser.kt       UMS leave table & approved status extractor
+│   │   └── BarcodeGenerator.kt  ZXing Code-128 turnstile barcode generator
+│   ├── telemetry/
+│   │   └── TelemetryManager.kt  Anonymous Upstash Redis fleet telemetry & node diagnostics
+│   ├── update/
+│   │   └── AppUpdateManager.kt  OTA update manager (fetch, download, install APK)
 │   └── widget/
 │       ├── TimetableWidget.kt          Glance home-screen widget
 │       ├── TimetableWidgetReceiver.kt  Widget broadcast receiver
@@ -67,20 +89,23 @@ Sked/
 │
 ├── sked-app/              Flutter mobile client (iOS .IPA + cross-platform)
 │   ├── lib/main.dart
-│   ├── lib/screens/            today_screen, week_screen, settings_screen
+│   ├── lib/screens/            dashboard_screen, exam_screen, login_screen
+│   ├── lib/services/           timetable_parser.dart, exam_parser.dart, update_service.dart
 │   ├── lib/theme/app_theme.dart
 │   └── lib/widgets/class_card.dart
 │
-└── sked-web/              Landing page & download portal (Vite + React + TypeScript)
-    ├── src/App.tsx
-    ├── src/components/         Navbar, Hero, LiveMockup, WidgetPreview,
-    │                           FeatureShowcase, InstallSteps, DeveloperCard
-    └── public/
-        ├── version.json        OTA update metadata (bump this to push updates)
-        └── downloads/          sked-android.apk, sked-ios.ipa, sked-ios-source.zip
+├── sked-web/              Landing page & download portal (Vite + React + TypeScript)
+│   ├── api/
+│   │   └── telemetry.js        Serverless Upstash Redis telemetry pipeline (Vercel Edge)
+│   ├── src/App.tsx
+│   ├── src/components/         Navbar, Hero, LiveMockup, WidgetPreview,
+│   │                           FeatureShowcase, InstallSteps, DeveloperCard
+│   └── public/
+│       ├── version.json        OTA update metadata (bump this to push updates)
+│       └── downloads/          sked-android.apk, sked-ios.ipa
 ```
 
-**No PC server or external proxy required.** The native Android app handles authentication, schedule parsing, storage, and widget updates entirely on your phone.
+**No PC server or external proxy required.** The native app handles authentication, schedule parsing, storage, and widget updates entirely on your phone.
 
 ---
 
@@ -99,7 +124,7 @@ Built around a bold, logo-anchored visual identity: **Blaze orange on Ink near-b
 | **Blaze** | `#FF6B1A` | Logo orange — **the single chromatic accent** |
 
 ### Typography
-- **Display**: Barlow Condensed Bold (700) — headlines, course codes, status tags (`SKED.`, `TODAY.`, `NOW.`, `EXAM RADAR`)
+- **Display**: Barlow Condensed Bold (700) — headlines, course codes, status tags (`SKED.`, `TODAY.`, `NOW.`, `EXAM RADAR`, `GATE PASS`)
 - **Body & Times**: Inter + tabular monospace — times, room codes, sections, dates
 - **Structure**: Sharp `6dp` card radii, `4dp` inputs, monochrome `LEC` / `PRAC` / `TUT` badges
 
@@ -121,17 +146,17 @@ Built around a bold, logo-anchored visual identity: **Blaze orange on Ink near-b
 - JDK 17+
 - USB Debugging enabled on your phone
 
-### Build Debug APK
+### Build Release APK
 ```bash
 cd sked-android
-./gradlew assembleDebug
+./gradlew assembleRelease
 ```
 
-APK output: `sked-android/app/build/outputs/apk/debug/app-debug.apk`
+APK output: `sked-android/app/build/outputs/apk/release/app-release.apk`
 
 ### Install via ADB
 ```bash
-adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb install -r app/build/outputs/apk/release/app-release.apk
 ```
 
 ### Direct Download
@@ -153,15 +178,16 @@ Grab the latest `sked-android.apk` directly from the [Sked Web Portal](https://s
 4. Go to **Settings → General → VPN & Device Management** → Trust the developer profile.
 5. On iOS 16+: Enable **Developer Mode** in Privacy & Security.
 
-> **Automated GitHub Actions Build:** Pushing changes to `sked-app/**` automatically triggers `.github/workflows/build-ios.yml` on a native macOS-14 runner to build and package `sked-ios.ipa`.
+> **Automated GitHub Actions Build:** Pushing changes to `sked-app/**` automatically triggers `.github/workflows/build-ios.yml` on a native macOS runner to build and package `sked-ios.ipa`.
 
 ---
 
-## 🌐 Website (sked-web)
+## 🌐 Website & Telemetry Backend (sked-web)
 
-The landing page serves as the download portal, feature showcase, and interactive schedule mockups.
+The landing page serves as the download portal, feature showcase, interactive schedule mockups, and serverless telemetry endpoint.
 
 - **Production URL**: [https://sked-gold.vercel.app/](https://sked-gold.vercel.app/)
+- **Telemetry API**: `https://sked-gold.vercel.app/api/telemetry`
 
 ### Run Locally
 ```bash
@@ -177,34 +203,38 @@ npm run build
 
 ### Tech Stack
 - **Vite** + **React** + **TypeScript**
+- **Upstash Redis** (Vercel Serverless Function `/api/telemetry`)
 - **Tailwind CSS** + **shadcn/ui** components
 - **Framer Motion** animations
 - **@paper-design/shaders-react** — Liquid Metal hero background
 
 ---
 
-## 🔄 OTA Update System (Android)
+## 🔄 OTA Update System
 
 When releasing a new version:
 
-1. **Bump Version:** Update `versionCode` and `versionName` in `sked-android/app/build.gradle.kts`.
-2. **Build APK:** Run `./gradlew assembleDebug` and copy the binary to `sked-web/public/downloads/sked-android.apk`.
-3. **Update Metadata:** Bump `sked-web/public/version.json`:
+1. **Bump Version:** Update `versionCode` and `versionName` across the canonical version files (`version.json`, `build.gradle.kts`, `pubspec.yaml`, `update_service.dart`, `about_developer_dialog.dart`).
+2. **Build Release Binary:** Run `./gradlew assembleRelease` and copy the binary to `sked-web/public/downloads/sked-android.apk`.
+3. **Update Metadata:** Update `sked-web/public/version.json`:
 
 ```json
 {
-  "versionCode": 2,
-  "versionName": "1.1.0",
+  "versionCode": 35,
+  "versionName": "1.6.4",
   "minSupportedVersion": 1,
-  "releaseNotes": "• Exam Timetable & Live Countdown Radar (MTE & ETE)\n• Support for modern studentums.lpu.in examination portal\n• Zero LPU Touch session conflict & 100% offline cache\n• Live home screen timetable widget",
-  "apkUrl": "https://raw.githubusercontent.com/tanishsarkar28/Sked/main/sked-web/public/downloads/sked-android.apk",
+  "releaseNotes": "• Fixed UMS exam & seating plan sync\n• Seamless datesheet updates",
+  "apkUrl": "https://sked-gold.vercel.app/downloads/sked-android.apk",
+  "ipaUrl": "https://sked-gold.vercel.app/downloads/sked-ios.ipa",
   "directDownloadUrl": "/downloads/sked-android.apk",
-  "fileSize": "20.4 MB",
-  "updatedAt": "2026-09-20"
+  "directIpaDownloadUrl": "/downloads/sked-ios.ipa",
+  "fileSize": "14.3 MB",
+  "ipaFileSize": "7.6 MB",
+  "updatedAt": "2026-11-16"
 }
 ```
 
-4. **Deploy:** Deploy `sked-web` — all active users automatically receive the in-app update banner on their next app launch.
+4. **Deploy:** Deploy `sked-web` — all active users automatically receive the in-app update banner and system push notification on their next app launch or background sync.
 
 ---
 
@@ -229,10 +259,15 @@ The Jetpack Glance widget brings your schedule directly to your home screen:
 
 | File | Purpose |
 |:---|:---|
-| `MainActivity.kt` | Main Compose UI — dashboard, login, cards, update dialog, bridge |
+| `MainActivity.kt` | Main Compose UI — dashboard, login, cards, update dialog, SSO Bridge |
 | `TimetableParser.kt` | On-device HTML table extraction from UMS |
 | `ExamParser.kt` | Examination datesheet & seating plan parser (Next.js & classic) |
 | `ExamScreen.kt` | Exam Radar hero card, countdown chips, and MTE/ETE cards |
+| `LeaveScreen.kt` | Hostel leave dashboard, approval badge, and 1-tap submission sheet |
+| `LeaveSlipScreen.kt` | Turnstile gate pass barcode generator & verified slip renderer |
+| `LeaveSubmitEngine.kt` | Native on-device UMS leave POST submission engine |
+| `TelemetryManager.kt` | Anonymous Upstash Redis cloud telemetry & local node diagnostics |
+| `api/telemetry.js` | Serverless Upstash Redis pipeline (installs, DAU, cohorts, depts) |
 | `TimetableWidget.kt` | Jetpack Glance home-screen widget |
 | `TimetableRefreshWorker.kt` | Background widget refresh worker |
 | `AppUpdateManager.kt` | In-app OTA update — fetch, download, install APK |
@@ -261,5 +296,5 @@ The Jetpack Glance widget brings your schedule directly to your home screen:
 
 <p align="center">
   <strong>Built with ❤️ for LPU students</strong><br/>
-  <sub>Kotlin • Jetpack Compose • Glance • Flutter • React • TypeScript</sub>
+  <sub>Kotlin • Jetpack Compose • Glance • Flutter • React • TypeScript • Upstash Redis</sub>
 </p>
