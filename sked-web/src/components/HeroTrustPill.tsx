@@ -52,21 +52,27 @@ export function HeroTrustPill() {
 
       {/* Overlapping Student Avatars Stack */}
       <div className="flex -space-x-1.5 shrink-0 items-center">
-        <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-[#FF6B1A] to-amber-400 border border-[#0A0A0A] flex items-center justify-center text-[9px] font-bold text-[#0A0A0A]">
-          T
+        <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-[#FF6B1A] to-amber-500 border border-[#0A0A0A] flex items-center justify-center shadow-sm">
+          <svg className="w-2.5 h-2.5 text-[#0A0A0A]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+          </svg>
         </div>
-        <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-sky-500 to-indigo-500 border border-[#0A0A0A] flex items-center justify-center text-[9px] font-bold text-white">
-          A
+        <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-sky-400 to-indigo-500 border border-[#0A0A0A] flex items-center justify-center shadow-sm">
+          <svg className="w-2.5 h-2.5 text-white" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+          </svg>
         </div>
-        <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 border border-[#0A0A0A] flex items-center justify-center text-[9px] font-bold text-[#0A0A0A]">
-          R
+        <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-emerald-400 to-teal-500 border border-[#0A0A0A] flex items-center justify-center shadow-sm">
+          <svg className="w-2.5 h-2.5 text-[#0A0A0A]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+          </svg>
         </div>
       </div>
 
       {/* Social Proof Copy */}
-      <span className="text-[#E8E6E3]/90 text-xs sm:text-sm font-medium tracking-normal select-none">
+      <span className="text-neutral-300 text-xs sm:text-sm font-medium tracking-normal select-none">
         Trusted by{' '}
-        <span className="text-[#FF6B1A] font-bold font-['Barlow_Condensed'] text-sm sm:text-base tracking-wide">
+        <span className="text-[#FF6B1A] font-semibold tracking-wide">
           {displayCount}
         </span>{' '}
         students across LPU campus

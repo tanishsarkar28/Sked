@@ -10,7 +10,8 @@ import {
   Check, 
   ShieldCheck, 
   Sparkles,
-  AlertCircle
+  AlertCircle,
+  QrCode
 } from 'lucide-react';
 
 const AndroidIcon = ({ className }: { className?: string }) => (
@@ -273,6 +274,22 @@ export const InstallSteps: React.FC<InstallStepsProps> = ({
               </div>
             </Card>
 
+            {/* Desktop Scan-to-Download Card */}
+            <Card className="bg-white/[0.03] backdrop-blur-xl border border-white/10 p-5 rounded-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] mt-4 hidden sm:flex items-center gap-4 hover:border-[#FF6B1A]/40 transition-colors">
+              <div className="w-16 h-16 bg-white p-1 rounded-xl shrink-0 shadow-lg border border-[#FF6B1A]/30">
+                <img src="/assets/sked_qr.png" alt="Scan to Download SKED" className="w-full h-full object-contain rounded-lg" />
+              </div>
+              <div className="space-y-1">
+                <span className="text-xs font-semibold text-[#FF6B1A] flex items-center gap-1.5 font-['Barlow_Condensed'] tracking-wide">
+                  <QrCode className="w-3.5 h-3.5" />
+                  DESKTOP USER? SCAN WITH PHONE
+                </span>
+                <p className="text-xs text-neutral-300 leading-relaxed font-sans">
+                  Point your phone camera or Google Lens at this code to download the APK directly onto your phone.
+                </p>
+              </div>
+            </Card>
+
             {/* ADB Command Box for developers */}
             <Card className="bg-white/[0.03] backdrop-blur-xl border border-white/10 p-5 rounded-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] mt-6">
               <div className="flex items-center justify-between mb-2">
@@ -478,6 +495,22 @@ export const InstallSteps: React.FC<InstallStepsProps> = ({
               <p className="text-xs text-[#7A7774] leading-relaxed">
                 Open this portal in Safari on your iPhone, tap <strong className="text-[#E8E6E3]">Share</strong>, and select <strong className="text-[#E8E6E3]">Add to Home Screen</strong> for an instant app-like launcher with offline timetable storage.
               </p>
+            </Card>
+
+            {/* Desktop Scan-to-Download Card for iOS */}
+            <Card className="bg-white/[0.03] backdrop-blur-xl border border-white/10 p-5 rounded-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] mt-4 hidden sm:flex items-center gap-4 hover:border-sky-500/40 transition-colors">
+              <div className="w-16 h-16 bg-white p-1 rounded-xl shrink-0 shadow-lg border border-sky-500/30">
+                <img src="/assets/sked_qr.png" alt="Scan to Download SKED" className="w-full h-full object-contain rounded-lg" />
+              </div>
+              <div className="space-y-1">
+                <span className="text-xs font-semibold text-sky-400 flex items-center gap-1.5 font-['Barlow_Condensed'] tracking-wide">
+                  <QrCode className="w-3.5 h-3.5" />
+                  DESKTOP USER? SCAN WITH IPHONE
+                </span>
+                <p className="text-xs text-neutral-300 leading-relaxed font-sans">
+                  Point your iPhone camera at this code to open the download page directly in mobile Safari.
+                </p>
+              </div>
             </Card>
           </div>
 
