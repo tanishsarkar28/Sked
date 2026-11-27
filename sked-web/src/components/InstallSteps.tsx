@@ -128,29 +128,29 @@ export const InstallSteps: React.FC<InstallStepsProps> = ({
       )}
 
       <div className="text-center mb-12 space-y-4">
-        <Badge variant="secondary" className="bg-white/[0.06] text-[#FF6B1A] border border-white/15 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.25)] font-mono text-xs py-1 px-3.5 rounded-full">
+        <Badge variant="secondary" className="bg-black/[0.04] dark:bg-white/[0.06] text-[#FF6B1A] border border-black/10 dark:border-white/15 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.25)] font-mono text-xs py-1 px-3.5 rounded-full">
           INSTALLATION PORTAL
         </Badge>
-        <h2 className="text-4xl sm:text-5xl font-bold font-['Barlow_Condensed'] text-[#E8E6E3] tracking-wide">
+        <h2 className="text-4xl sm:text-5xl font-bold font-['Barlow_Condensed'] text-[#09090B] dark:text-[#E8E6E3] tracking-wide transition-colors duration-300">
           GET SKED ON YOUR DEVICE<span className="text-[#FF6B1A]">.</span>
         </h2>
-        <p className="text-[#7A7774] text-lg max-w-2xl mx-auto">
+        <p className="text-[#71717A] dark:text-[#7A7774] text-lg max-w-2xl mx-auto transition-colors duration-300">
           Choose your operating system below for step-by-step installation instructions.
           Completely free, open source, and 100% on-device.
         </p>
 
         {/* Platform Switcher Tabs */}
         <div className="flex flex-col items-center pt-6">
-          <span className="text-[11px] font-mono tracking-widest uppercase text-[#7A7774] mb-2.5">
+          <span className="text-[11px] font-mono tracking-widest uppercase text-[#71717A] dark:text-[#7A7774] mb-2.5">
             Step 1: Choose Your Platform
           </span>
-          <div className="inline-flex p-1.5 rounded-2xl bg-white/[0.04] backdrop-blur-xl border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_8px_30px_rgba(0,0,0,0.3)]">
+          <div className="inline-flex p-1.5 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] backdrop-blur-xl border border-black/10 dark:border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_8px_30px_rgba(0,0,0,0.1)] dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_8px_30px_rgba(0,0,0,0.3)]">
             <button
               onClick={() => handleTabClick('android')}
               className={`flex items-center gap-2.5 px-6 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${
                 activeTab === 'android'
                   ? 'bg-gradient-to-r from-[#FF6B1A] to-[#FF8533] text-[#0A0A0A] shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),0_6px_20px_rgba(255,107,26,0.35)] font-bold'
-                  : 'text-[#7A7774] hover:text-[#E8E6E3]'
+                  : 'text-[#71717A] dark:text-[#7A7774] hover:text-[#09090B] dark:hover:text-[#E8E6E3]'
               }`}
               title="Click to select or download Android APK"
             >
@@ -167,7 +167,7 @@ export const InstallSteps: React.FC<InstallStepsProps> = ({
               className={`flex items-center gap-2.5 px-6 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${
                 activeTab === 'ios'
                   ? 'bg-gradient-to-r from-[#38BDF8] to-[#0284C7] text-[#0A0A0A] shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),0_6px_20px_rgba(56,189,248,0.35)] font-bold'
-                  : 'text-[#7A7774] hover:text-[#E8E6E3]'
+                  : 'text-[#71717A] dark:text-[#7A7774] hover:text-[#09090B] dark:hover:text-[#E8E6E3]'
               }`}
               title="Click to select or download iOS IPA"
             >
@@ -218,10 +218,10 @@ export const InstallSteps: React.FC<InstallStepsProps> = ({
                     <AndroidIcon className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold font-['Barlow_Condensed'] text-[#E8E6E3]">
+                    <h3 className="text-xl font-bold font-['Barlow_Condensed'] text-[#09090B] dark:text-[#E8E6E3]">
                       SKED FOR ANDROID
                     </h3>
-                    <p className="text-xs font-mono text-[#7A7774]">
+                    <p className="text-xs font-mono text-[#71717A] dark:text-[#7A7774]">
                       v{versionData?.versionName || '1.6.2'} • Jetpack Compose + Glance
                     </p>
                   </div>
@@ -243,45 +243,45 @@ export const InstallSteps: React.FC<InstallStepsProps> = ({
                     DOWNLOAD APK (DIRECT)
                   </Button>
                 </a>
-                <div className="flex items-center justify-between mt-2.5 px-1 text-xs text-[#7A7774] font-mono">
+                <div className="flex items-center justify-between mt-2.5 px-1 text-xs text-[#71717A] dark:text-[#7A7774] font-mono">
                   <span>File: sked-android.apk</span>
                   <span>{versionData?.fileSize || '14.3 MB'}</span>
                 </div>
               </div>
 
-              <div className="space-y-4 mb-6 text-sm text-[#7A7774]">
-                <div className="flex items-center justify-between py-2 border-b border-[#252525]">
+              <div className="space-y-4 mb-6 text-sm text-[#71717A] dark:text-[#7A7774]">
+                <div className="flex items-center justify-between py-2 border-b border-[#E4E4E7] dark:border-[#252525]">
                   <span>Package Name</span>
-                  <span className="font-mono text-[#E8E6E3]">com.sked.sked_app</span>
+                  <span className="font-mono text-[#09090B] dark:text-[#E8E6E3]">com.sked.sked_app</span>
                 </div>
-                <div className="flex items-center justify-between py-2 border-b border-[#252525]">
+                <div className="flex items-center justify-between py-2 border-b border-[#E4E4E7] dark:border-[#252525]">
                   <span>In-App Updates</span>
                   <span className="font-mono text-emerald-400">Automatic (1-Tap OTA)</span>
                 </div>
-                <div className="flex items-center justify-between py-2 border-b border-[#252525]">
+                <div className="flex items-center justify-between py-2 border-b border-[#E4E4E7] dark:border-[#252525]">
                   <span>Android Version</span>
-                  <span className="font-mono text-[#E8E6E3]">Android 8.0+ (API 26+)</span>
+                  <span className="font-mono text-[#09090B] dark:text-[#E8E6E3]">Android 8.0+ (API 26+)</span>
                 </div>
-                <div className="flex items-center justify-between py-2 border-b border-[#252525]">
+                <div className="flex items-center justify-between py-2 border-b border-[#E4E4E7] dark:border-[#252525]">
                   <span>Widget Support</span>
                   <span className="font-mono text-emerald-400">Glance (4x2, 4x3, 4x4, 4x5)</span>
                 </div>
-                <div className="flex items-center justify-between py-2 border-b border-[#252525]">
+                <div className="flex items-center justify-between py-2 border-b border-[#E4E4E7] dark:border-[#252525]">
                   <span>Background Sync</span>
-                  <span className="font-mono text-[#E8E6E3]">Periodic (WorkManager 2h)</span>
+                  <span className="font-mono text-[#09090B] dark:text-[#E8E6E3]">Periodic (WorkManager 2h)</span>
                 </div>
-                <div className="flex items-center justify-between py-2 border-b border-[#252525]">
+                <div className="flex items-center justify-between py-2 border-b border-[#E4E4E7] dark:border-[#252525]">
                   <span>Makeup Radar</span>
                   <span className="font-mono text-emerald-400">Automated Push Alerts</span>
                 </div>
-                <div className="flex items-center justify-between py-2 border-b border-[#252525]">
+                <div className="flex items-center justify-between py-2 border-b border-[#E4E4E7] dark:border-[#252525]">
                   <span>Hostel & Gate Pass</span>
                   <span className="font-mono text-emerald-400">Laser Turnstile Barcode</span>
                 </div>
               </div>
 
               {/* Security guarantee */}
-              <div className="flex items-center justify-center gap-2 mt-4 text-xs text-[#7A7774]">
+              <div className="flex items-center justify-center gap-2 mt-4 text-xs text-[#71717A] dark:text-[#7A7774]">
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
                 <span>100% On-Device Auth • No Telemetry • No Proxies</span>
               </div>
@@ -290,7 +290,7 @@ export const InstallSteps: React.FC<InstallStepsProps> = ({
             {/* Desktop Scan-to-Download Card */}
             <Card 
               onClick={() => setIsQrModalOpen(true)}
-              className="bg-white/[0.03] backdrop-blur-xl border border-white/10 p-5 rounded-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] mt-4 hidden sm:flex items-center gap-4 hover:border-[#FF6B1A]/60 hover:bg-white/[0.05] cursor-pointer group transition-all duration-300"
+              className="bg-black/[0.02] dark:bg-white/[0.03] backdrop-blur-xl border border-black/10 dark:border-white/10 p-5 rounded-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] mt-4 hidden sm:flex items-center gap-4 hover:border-[#FF6B1A]/60 hover:bg-black/[0.04] dark:hover:bg-white/[0.05] cursor-pointer group transition-all duration-300"
               title="Click to enlarge QR code"
             >
               <div className="relative w-16 h-16 bg-white p-1 rounded-xl shrink-0 shadow-lg border border-[#FF6B1A]/30 group-hover:scale-105 group-hover:border-[#FF6B1A] transition-all">
@@ -316,21 +316,21 @@ export const InstallSteps: React.FC<InstallStepsProps> = ({
             </Card>
 
             {/* ADB Command Box for developers */}
-            <Card className="bg-white/[0.03] backdrop-blur-xl border border-white/10 p-5 rounded-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] mt-6">
+            <Card className="bg-black/[0.02] dark:bg-white/[0.03] backdrop-blur-xl border border-black/10 dark:border-white/10 p-5 rounded-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] mt-6">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-mono text-[#7A7774] flex items-center gap-2">
+                <span className="text-xs font-mono text-[#71717A] dark:text-[#7A7774] flex items-center gap-2">
                   <Terminal className="w-3.5 h-3.5 text-[#FF6B1A]" />
                   PRO TIP: INSTALL VIA ADB
                 </span>
                 <button
                   onClick={copyAdb}
-                  className="text-xs font-mono text-[#7A7774] hover:text-[#E8E6E3] flex items-center gap-1.5 transition-colors"
+                  className="text-xs font-mono text-[#71717A] dark:text-[#7A7774] hover:text-[#09090B] dark:hover:text-[#E8E6E3] flex items-center gap-1.5 transition-colors"
                 >
                   {copiedAdb ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                   {copiedAdb ? 'COPIED' : 'COPY'}
                 </button>
               </div>
-              <code className="block bg-[#0A0A0A] p-3 rounded-xl text-xs font-mono text-emerald-400 border border-white/10 select-all">
+              <code className="block bg-[#F4F4F5] dark:bg-[#0A0A0A] p-3 rounded-xl text-xs font-mono text-emerald-600 dark:text-emerald-400 border border-black/10 dark:border-white/10 select-all">
                 {adbCommand}
               </code>
             </Card>
@@ -338,7 +338,7 @@ export const InstallSteps: React.FC<InstallStepsProps> = ({
 
           {/* Step-by-Step Instructions */}
           <div className="lg:col-span-7 space-y-4">
-            <h4 className="text-sm font-mono uppercase tracking-wider text-[#7A7774] mb-4">
+            <h4 className="text-sm font-mono uppercase tracking-wider text-[#71717A] dark:text-[#7A7774] mb-4">
               Android Installation Walkthrough
             </h4>
 
@@ -374,10 +374,10 @@ export const InstallSteps: React.FC<InstallStepsProps> = ({
                     {item.step}
                   </div>
                   <div className="space-y-1">
-                    <h5 className="font-bold text-[#E8E6E3] font-['Barlow_Condensed'] text-lg tracking-wide">
+                    <h5 className="font-bold text-[#09090B] dark:text-[#E8E6E3] font-['Barlow_Condensed'] text-lg tracking-wide">
                       {item.title}
                     </h5>
-                    <p className="text-sm text-[#7A7774] leading-relaxed">
+                    <p className="text-sm text-[#71717A] dark:text-[#7A7774] leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
@@ -386,11 +386,11 @@ export const InstallSteps: React.FC<InstallStepsProps> = ({
             ))}
 
             {/* Battery Saver Tip */}
-            <div className="p-4 rounded-2xl bg-[#FF6B1A]/10 border border-[#FF6B1A]/25 backdrop-blur-md flex items-start gap-3 text-xs text-[#E8E6E3] shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]">
+            <div className="p-4 rounded-2xl bg-[#FF6B1A]/10 border border-[#FF6B1A]/25 backdrop-blur-md flex items-start gap-3 text-xs text-[#09090B] dark:text-[#E8E6E3] shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]">
               <AlertCircle className="w-5 h-5 text-[#FF6B1A] shrink-0 mt-0.5" />
               <div>
                 <span className="font-bold text-[#FF6B1A]">Background Widget & Makeup Sync: </span>
-                To guarantee the widget and background makeup class alerts update seamlessly every 2 hours, set Battery Usage for Sked to <strong className="text-white">Unrestricted</strong> in Android App Info.
+                To guarantee the widget and background makeup class alerts update seamlessly every 2 hours, set Battery Usage for Sked to <strong className="text-[#09090B] dark:text-white">Unrestricted</strong> in Android App Info.
               </div>
             </div>
           </div>
@@ -408,10 +408,10 @@ export const InstallSteps: React.FC<InstallStepsProps> = ({
                     <AppleIcon className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold font-['Barlow_Condensed'] text-[#E8E6E3]">
+                    <h3 className="text-xl font-bold font-['Barlow_Condensed'] text-[#09090B] dark:text-[#E8E6E3]">
                       SKED FOR iOS
                     </h3>
-                    <p className="text-xs font-mono text-[#7A7774]">
+                    <p className="text-xs font-mono text-[#71717A] dark:text-[#7A7774]">
                       v{versionData?.versionName || '1.6.2'} • Flutter Client (sked-app)
                     </p>
                   </div>
@@ -433,7 +433,7 @@ export const InstallSteps: React.FC<InstallStepsProps> = ({
                     DOWNLOAD .IPA (DIRECT)
                   </Button>
                 </a>
-                <div className="flex items-center justify-between mt-2.5 px-1 text-xs text-[#7A7774] font-mono">
+                <div className="flex items-center justify-between mt-2.5 px-1 text-xs text-[#71717A] dark:text-[#7A7774] font-mono">
                   <span>File: sked-ios.ipa</span>
                   <span>{versionData?.ipaFileSize || '7.6 MB'}</span>
                 </div>
@@ -444,88 +444,88 @@ export const InstallSteps: React.FC<InstallStepsProps> = ({
                   download="sked-ios-source.zip"
                   className="w-full block mt-3"
                 >
-                  <Button variant="outline" className="w-full border-white/10 bg-white/[0.04] text-[#E8E6E3] hover:bg-white/[0.08] hover:border-sky-500/40 text-xs font-mono py-2.5 h-auto flex items-center justify-center gap-2 rounded-xl transition-all shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
+                  <Button variant="outline" className="w-full border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.04] text-[#09090B] dark:text-[#E8E6E3] hover:bg-black/[0.06] dark:hover:bg-white/[0.08] hover:border-sky-500/40 text-xs font-mono py-2.5 h-auto flex items-center justify-center gap-2 rounded-xl transition-all shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
                     <Download className="w-3.5 h-3.5 text-sky-400" />
                     DOWNLOAD XCODE SOURCE (.ZIP)
                   </Button>
                 </a>
               </div>
 
-              <div className="space-y-4 mb-6 text-sm text-[#7A7774]">
-                <div className="flex items-center justify-between py-2 border-b border-white/[0.08]">
+              <div className="space-y-4 mb-6 text-sm text-[#71717A] dark:text-[#7A7774]">
+                <div className="flex items-center justify-between py-2 border-b border-[#E4E4E7] dark:border-white/[0.08]">
                   <span>Bundle Identifier</span>
-                  <span className="font-mono text-[#E8E6E3]">com.sked.sked_app</span>
+                  <span className="font-mono text-[#09090B] dark:text-[#E8E6E3]">com.sked.sked_app</span>
                 </div>
-                <div className="flex items-center justify-between py-2 border-b border-white/[0.08]">
+                <div className="flex items-center justify-between py-2 border-b border-[#E4E4E7] dark:border-white/[0.08]">
                   <span>Framework</span>
-                  <span className="font-mono text-[#E8E6E3]">Flutter / Dart (sked-app)</span>
+                  <span className="font-mono text-[#09090B] dark:text-[#E8E6E3]">Flutter / Dart (sked-app)</span>
                 </div>
-                <div className="flex items-center justify-between py-2 border-b border-white/[0.08]">
+                <div className="flex items-center justify-between py-2 border-b border-[#E4E4E7] dark:border-white/[0.08]">
                   <span>Supported iOS</span>
-                  <span className="font-mono text-[#E8E6E3]">iOS 14.0+ (iPhone & iPad)</span>
+                  <span className="font-mono text-[#09090B] dark:text-[#E8E6E3]">iOS 14.0+ (iPhone & iPad)</span>
                 </div>
-                <div className="flex items-center justify-between py-2 border-b border-white/[0.08]">
+                <div className="flex items-center justify-between py-2 border-b border-[#E4E4E7] dark:border-white/[0.08]">
                   <span>Feature Parity</span>
                   <span className="font-mono text-sky-400">100% Android Match (Leave, Exams, Sync)</span>
                 </div>
-                <div className="flex items-center justify-between py-2 border-b border-white/[0.08]">
+                <div className="flex items-center justify-between py-2 border-b border-[#E4E4E7] dark:border-white/[0.08]">
                   <span>Hostel & Gate Pass</span>
                   <span className="font-mono text-sky-400">Digital Slip & Code 128 Barcode</span>
                 </div>
-                <div className="flex items-center justify-between py-2 border-b border-white/[0.08]">
+                <div className="flex items-center justify-between py-2 border-b border-[#E4E4E7] dark:border-white/[0.08]">
                   <span>Sideload Tools</span>
                   <span className="font-mono text-emerald-400">AltStore, SideStore, Sideloadly</span>
                 </div>
-                <div className="flex items-center justify-between py-2 border-b border-white/[0.08]">
+                <div className="flex items-center justify-between py-2 border-b border-[#E4E4E7] dark:border-white/[0.08]">
                   <span>Free Apple ID</span>
-                  <span className="font-mono text-[#E8E6E3]">Fully Supported (7-day free cert)</span>
+                  <span className="font-mono text-[#09090B] dark:text-[#E8E6E3]">Fully Supported (7-day free cert)</span>
                 </div>
               </div>
 
-              <div className="flex items-center justify-center gap-2 mt-4 text-xs text-[#7A7774]">
+              <div className="flex items-center justify-center gap-2 mt-4 text-xs text-[#71717A] dark:text-[#7A7774]">
                 <ShieldCheck className="w-4 h-4 text-sky-400" />
                 <span>Zero Jailbreak Required • Self-Signed</span>
               </div>
             </Card>
 
             {/* Sideload URL Box (Direct IPA link for SideStore/AltStore) */}
-            <Card className="bg-white/[0.03] backdrop-blur-xl border border-white/10 p-5 rounded-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] mt-6">
+            <Card className="bg-black/[0.02] dark:bg-white/[0.03] backdrop-blur-xl border border-black/10 dark:border-white/10 p-5 rounded-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] mt-6">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-mono text-[#7A7774] flex items-center gap-2">
+                <span className="text-xs font-mono text-[#71717A] dark:text-[#7A7774] flex items-center gap-2">
                   <AppleIcon className="w-3.5 h-3.5 text-sky-400" />
                   SIDELOAD LINK (FOR ALTSTORE / SIDESTORE)
                 </span>
                 <button
                   onClick={copyIpaLink}
-                  className="text-xs font-mono text-[#7A7774] hover:text-[#E8E6E3] flex items-center gap-1.5 transition-colors"
+                  className="text-xs font-mono text-[#71717A] dark:text-[#7A7774] hover:text-[#09090B] dark:hover:text-[#E8E6E3] flex items-center gap-1.5 transition-colors"
                 >
                   {copiedIpa ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                   {copiedIpa ? 'COPIED' : 'COPY LINK'}
                 </button>
               </div>
-              <code className="block bg-[#0A0A0A] p-3 rounded text-xs font-mono text-sky-400 border border-[#1A1A1A] select-all truncate">
+              <code className="block bg-[#F4F4F5] dark:bg-[#0A0A0A] p-3 rounded text-xs font-mono text-sky-600 dark:text-sky-400 border border-black/10 dark:border-[#1A1A1A] select-all truncate">
                 {ipaDownloadUrl}
               </code>
-              <p className="text-[11px] text-[#7A7774] mt-2 font-mono">
+              <p className="text-[11px] text-[#71717A] dark:text-[#7A7774] mt-2 font-mono">
                 Tip: Copy this link directly into SideStore or AltStore on iPhone to install without connecting to PC!
               </p>
             </Card>
 
             {/* Quick Web Companion Note */}
-            <Card className="bg-[#0D0D0D] border-[#252525] p-5 rounded-xl mt-4">
+            <Card className="liquid-glass-card p-5 rounded-xl mt-4">
               <span className="text-xs font-mono text-[#FF6B1A] flex items-center gap-2 mb-2 font-bold">
                 <Sparkles className="w-4 h-4" />
                 FASTEST OPTION: SAFARI PWA
               </span>
-              <p className="text-xs text-[#7A7774] leading-relaxed">
-                Open this portal in Safari on your iPhone, tap <strong className="text-[#E8E6E3]">Share</strong>, and select <strong className="text-[#E8E6E3]">Add to Home Screen</strong> for an instant app-like launcher with offline timetable storage.
+              <p className="text-xs text-[#71717A] dark:text-[#7A7774] leading-relaxed">
+                Open this portal in Safari on your iPhone, tap <strong className="text-[#09090B] dark:text-[#E8E6E3]">Share</strong>, and select <strong className="text-[#09090B] dark:text-[#E8E6E3]">Add to Home Screen</strong> for an instant app-like launcher with offline timetable storage.
               </p>
             </Card>
 
             {/* Desktop Scan-to-Download Card for iOS */}
             <Card 
               onClick={() => setIsQrModalOpen(true)}
-              className="bg-white/[0.03] backdrop-blur-xl border border-white/10 p-5 rounded-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] mt-4 hidden sm:flex items-center gap-4 hover:border-sky-500/60 hover:bg-white/[0.05] cursor-pointer group transition-all duration-300"
+              className="bg-black/[0.02] dark:bg-white/[0.03] backdrop-blur-xl border border-black/10 dark:border-white/10 p-5 rounded-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] mt-4 hidden sm:flex items-center gap-4 hover:border-sky-500/60 hover:bg-black/[0.04] dark:hover:bg-white/[0.05] cursor-pointer group transition-all duration-300"
               title="Click to enlarge QR code"
             >
               <div className="relative w-16 h-16 bg-white p-1 rounded-xl shrink-0 shadow-lg border border-sky-500/30 group-hover:scale-105 group-hover:border-sky-500 transition-all">
@@ -583,16 +583,16 @@ export const InstallSteps: React.FC<InstallStepsProps> = ({
                 icon: ShieldCheck,
               },
             ].map((item, idx) => (
-              <Card key={idx} className="bg-[#141414] border-[#252525] p-5 rounded-xl hover:border-sky-500/40 transition-colors">
+              <Card key={idx} className="liquid-glass-card p-5 rounded-2xl hover:border-sky-500/40 transition-colors">
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-sky-500/10 border border-sky-500/30 flex items-center justify-center font-mono font-bold text-sky-400 shrink-0 text-sm">
+                  <div className="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center font-mono font-bold text-sky-400 shrink-0 text-sm">
                     {item.step}
                   </div>
                   <div className="space-y-1">
-                    <h5 className="font-bold text-[#E8E6E3] font-['Barlow_Condensed'] text-lg tracking-wide">
+                    <h5 className="font-bold text-[#09090B] dark:text-[#E8E6E3] font-['Barlow_Condensed'] text-lg tracking-wide">
                       {item.title}
                     </h5>
-                    <p className="text-sm text-[#7A7774] leading-relaxed">
+                    <p className="text-sm text-[#71717A] dark:text-[#7A7774] leading-relaxed">
                       {item.desc}
                     </p>
                   </div>

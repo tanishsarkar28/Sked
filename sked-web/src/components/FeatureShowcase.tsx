@@ -10,7 +10,6 @@ import {
   BellRing,
   LayoutGrid,
   Zap,
-  Coffee
 } from 'lucide-react';
 
 export const FeatureShowcase: React.FC = () => {
@@ -72,16 +71,16 @@ export const FeatureShowcase: React.FC = () => {
   ];
 
   return (
-    <section id="features" className="py-24 px-6 max-w-7xl mx-auto border-t border-[#252525]">
+    <section id="features" className="py-24 px-6 max-w-7xl mx-auto border-t border-[#E4E4E7] dark:border-[#252525] transition-colors duration-300">
       <div className="text-center mb-16 space-y-4">
-        <Badge variant="secondary" className="bg-white/[0.06] text-[#FF6B1A] border border-white/15 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.25)] font-mono text-xs py-1 px-3.5 rounded-full">
+        <Badge variant="secondary" className="bg-black/[0.04] dark:bg-white/[0.06] text-[#FF6B1A] border border-black/10 dark:border-white/15 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.25)] font-mono text-xs py-1 px-3.5 rounded-full">
           ENGINEERED FOR LPU STUDENTS
         </Badge>
-        <h2 className="text-4xl sm:text-5xl font-bold font-['Barlow_Condensed'] text-[#E8E6E3] tracking-wide">
+        <h2 className="text-4xl sm:text-5xl font-bold font-['Barlow_Condensed'] text-[#09090B] dark:text-[#E8E6E3] tracking-wide transition-colors duration-300">
           DESIGNED FOR SPEED. ZERO SAAS CLUTTER<span className="text-[#FF6B1A]">.</span>
         </h2>
-        <p className="text-[#7A7774] text-lg max-w-2xl mx-auto">
-          Built with an uncompromising departures-board aesthetic: Blaze orange (<code className="text-[#FF6B1A]">#FF6B1A</code>) on Ink near-black (<code className="text-[#E8E6E3]">#0A0A0A</code>).
+        <p className="text-[#71717A] dark:text-[#7A7774] text-lg max-w-2xl mx-auto transition-colors duration-300">
+          Built with an uncompromising departures-board aesthetic: Blaze orange (<code className="text-[#FF6B1A]">#FF6B1A</code>) on minimalist Swiss Paper (<code className="text-[#09090B] dark:text-[#E8E6E3]">#F8F9FA</code>) and stealth Ink (<code className="text-[#09090B] dark:text-[#E8E6E3]">#0A0A0A</code>).
         </p>
       </div>
 
@@ -92,16 +91,16 @@ export const FeatureShowcase: React.FC = () => {
               <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#FF6B1A]/20 to-[#FF6B1A]/5 border border-[#FF6B1A]/35 shadow-[inset_0_1px_1px_rgba(255,255,255,0.25),0_4px_16px_rgba(255,107,26,0.18)] flex items-center justify-center text-[#FF6B1A] group-hover:scale-110 group-hover:shadow-[inset_0_1px_2px_rgba(255,255,255,0.4),0_6px_20px_rgba(255,107,26,0.3)] transition-all duration-300">
                 <f.icon className="w-6 h-6" />
               </div>
-              <span className="text-[11px] font-mono text-[#A1A1AA] bg-white/[0.04] border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] px-2.5 py-0.5 rounded-full">
+              <span className="text-[11px] font-mono text-[#71717A] dark:text-[#A1A1AA] bg-black/[0.03] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] px-2.5 py-0.5 rounded-full">
                 {f.tag}
               </span>
             </div>
 
-            <h3 className="text-xl font-bold font-['Barlow_Condensed'] text-[#E8E6E3] mb-2 tracking-wide group-hover:text-[#FF6B1A] transition-colors">
+            <h3 className="text-xl font-bold font-['Barlow_Condensed'] text-[#09090B] dark:text-[#E8E6E3] mb-2 tracking-wide group-hover:text-[#FF6B1A] transition-colors duration-200">
               {f.title}
             </h3>
 
-            <p className="text-sm text-[#7A7774] leading-relaxed">
+            <p className="text-sm text-[#71717A] dark:text-[#7A7774] leading-relaxed transition-colors duration-200">
               {f.desc}
             </p>
           </Card>

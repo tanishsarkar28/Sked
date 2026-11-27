@@ -175,15 +175,15 @@ export const LiveMockup: React.FC = () => {
   const currentClasses = scheduleData[selectedDay] || [];
 
   return (
-    <section id="preview" className="py-24 px-6 max-w-7xl mx-auto border-t border-[#252525]">
+    <section id="preview" className="py-24 px-6 max-w-7xl mx-auto border-t border-[#E4E4E7] dark:border-[#252525] transition-colors duration-300">
       <div className="text-center mb-16 space-y-4">
         <Badge variant="secondary" className="bg-[#FF6B1A]/10 text-[#FF6B1A] border-[#FF6B1A]/30 font-mono text-xs">
           INTERACTIVE APP & DASHBOARD PREVIEW
         </Badge>
-        <h2 className="text-4xl sm:text-5xl font-bold font-['Barlow_Condensed'] text-[#E8E6E3] tracking-wide">
+        <h2 className="text-4xl sm:text-5xl font-bold font-['Barlow_Condensed'] text-[#09090B] dark:text-[#E8E6E3] tracking-wide transition-colors duration-300">
           2×2 QUICK ACCESS & DEPARTURES BOARD<span className="text-[#FF6B1A]">.</span>
         </h2>
-        <p className="text-[#7A7774] text-lg max-w-2xl mx-auto">
+        <p className="text-[#71717A] dark:text-[#7A7774] text-lg max-w-2xl mx-auto transition-colors duration-300">
           Tap any tile in the 2×2 launcher grid to test real app views: Timetable, Exam Radar, Hostel Leave, and the live Digital Gate Pass Slip with turnstile barcode.
         </p>
 
@@ -194,7 +194,7 @@ export const LiveMockup: React.FC = () => {
             className={`px-4 py-2 rounded-2xl text-xs font-mono transition-all duration-300 ${
               activeView === 'timetable'
                 ? 'liquid-glass-pill-active font-bold shadow-lg shadow-[#FF6B1A]/20'
-                : 'liquid-glass-pill text-[#A1A1AA]'
+                : 'liquid-glass-pill text-[#71717A] dark:text-[#A1A1AA]'
             }`}
           >
             📅 Timetable View
@@ -204,7 +204,7 @@ export const LiveMockup: React.FC = () => {
             className={`px-4 py-2 rounded-2xl text-xs font-mono transition-all duration-300 ${
               activeView === 'exams'
                 ? 'liquid-glass-pill-active font-bold shadow-lg shadow-[#FF6B1A]/20'
-                : 'liquid-glass-pill text-[#A1A1AA]'
+                : 'liquid-glass-pill text-[#71717A] dark:text-[#A1A1AA]'
             }`}
           >
             🎓 Exam Radar
@@ -214,7 +214,7 @@ export const LiveMockup: React.FC = () => {
             className={`px-4 py-2 rounded-2xl text-xs font-mono transition-all duration-300 ${
               activeView === 'leave'
                 ? 'liquid-glass-pill-active font-bold shadow-lg shadow-[#FF6B1A]/20'
-                : 'liquid-glass-pill text-[#A1A1AA]'
+                : 'liquid-glass-pill text-[#71717A] dark:text-[#A1A1AA]'
             }`}
           >
             📝 Apply Leave
@@ -224,7 +224,7 @@ export const LiveMockup: React.FC = () => {
             className={`px-4 py-2 rounded-2xl text-xs font-mono transition-all duration-300 ${
               activeView === 'slip'
                 ? 'liquid-glass-pill-active font-bold shadow-lg shadow-[#FF6B1A]/20'
-                : 'liquid-glass-pill text-[#A1A1AA]'
+                : 'liquid-glass-pill text-[#71717A] dark:text-[#A1A1AA]'
             }`}
           >
             🎫 Gate Pass Slip
@@ -234,15 +234,15 @@ export const LiveMockup: React.FC = () => {
 
       <div className="flex justify-center">
         {/* Phone Frame */}
-        <div className="w-full max-w-[400px] bg-[#0A0A0A]/90 backdrop-blur-2xl rounded-[44px] border-[5px] border-white/10 shadow-[inset_0_1px_2px_rgba(255,255,255,0.2),0_25px_60px_-15px_rgba(0,0,0,0.85),0_0_40px_rgba(255,107,26,0.12)] p-4 relative overflow-hidden">
+        <div className="w-full max-w-[400px] bg-white/95 dark:bg-[#0A0A0A]/90 backdrop-blur-2xl rounded-[44px] border-[5px] border-black/10 dark:border-white/10 shadow-[inset_0_1px_2px_rgba(255,255,255,0.9),0_25px_60px_-15px_rgba(0,0,0,0.12),0_0_40px_rgba(255,107,26,0.08)] dark:shadow-[inset_0_1px_2px_rgba(255,255,255,0.2),0_25px_60px_-15px_rgba(0,0,0,0.85),0_0_40px_rgba(255,107,26,0.12)] p-4 relative overflow-hidden transition-all duration-300">
           {/* Dynamic Island / Speaker */}
-          <div className="w-28 h-4 bg-[#141414] rounded-full mx-auto mb-3" />
+          <div className="w-28 h-4 bg-[#E4E4E7] dark:bg-[#141414] rounded-full mx-auto mb-3" />
 
           {/* Phone Header */}
           <div className="flex items-center justify-between px-2 mb-3">
             <div className="flex items-center gap-1.5">
               <span className="font-['Barlow_Condensed'] font-bold text-2xl text-[#FF6B1A] tracking-wider">
-                SKED<span className="text-[#E8E6E3]">.</span>
+                SKED<span className="text-[#09090B] dark:text-[#E8E6E3] transition-colors duration-200">.</span>
               </span>
             </div>
             <div className="flex items-center gap-3 text-[#7A7774]">

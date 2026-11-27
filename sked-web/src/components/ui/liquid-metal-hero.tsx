@@ -58,10 +58,13 @@ export default function LiquidMetalHero({
 
   return (
     <section className="relative min-h-[calc(100vh-4rem)] flex flex-col justify-center pt-8 pb-16 sm:py-20 overflow-hidden">
+      {/* Background shader */}
       <LiquidMetal
         {...liquidMetalPresets[2]}
         style={{ position: "fixed", inset: 0, zIndex: -10 }}
       />
+      {/* Light mode canvas gradient overlay for clean boarding pass aesthetic */}
+      <div className="fixed inset-0 z-[-5] bg-gradient-to-b from-[#F8F9FA]/90 via-[#F8F9FA]/95 to-[#F8F9FA] dark:opacity-0 transition-opacity duration-300 pointer-events-none" />
       
       <div className="container mx-auto px-6 lg:px-8 max-w-7xl my-auto">
         <motion.div 
@@ -78,7 +81,7 @@ export default function LiquidMetalHero({
             >
               <Badge 
                 variant="secondary" 
-                className="bg-white/[0.06] text-foreground border border-white/15 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.25),0_4px_16px_rgba(0,0,0,0.3)] text-xs sm:text-sm py-1.5 px-4 tracking-wide rounded-full font-mono"
+                className="bg-black/[0.04] dark:bg-white/[0.06] text-foreground border border-black/10 dark:border-white/15 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.25),0_4px_16px_rgba(0,0,0,0.1)] dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.25),0_4px_16px_rgba(0,0,0,0.3)] text-xs sm:text-sm py-1.5 px-4 tracking-wide rounded-full font-mono"
               >
                 {badge}
               </Badge>
@@ -92,14 +95,14 @@ export default function LiquidMetalHero({
             <motion.h1 
               role="heading" 
               aria-level={1}
-              className="text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-extrabold tracking-tight leading-[1.08] bg-gradient-to-b from-white via-white/95 to-white/70 bg-clip-text text-transparent drop-shadow-[0_4px_32px_rgba(255,255,255,0.1)]"
+              className="text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-extrabold tracking-tight leading-[1.08] bg-gradient-to-b from-[#09090B] via-[#18181B] to-[#3F3F46] dark:from-white dark:via-white/95 dark:to-white/70 bg-clip-text text-transparent drop-shadow-[0_4px_32px_rgba(0,0,0,0.06)] dark:drop-shadow-[0_4px_32px_rgba(255,255,255,0.1)]"
               variants={itemVariants}
             >
               {title}
             </motion.h1>
             
             <motion.p 
-              className="max-w-3xl mx-auto text-base sm:text-lg lg:text-xl text-neutral-300/80 leading-relaxed font-normal"
+              className="max-w-3xl mx-auto text-base sm:text-lg lg:text-xl text-neutral-600 dark:text-neutral-300/80 leading-relaxed font-normal"
               variants={itemVariants}
             >
               {subtitle}
@@ -132,7 +135,7 @@ export default function LiquidMetalHero({
                   onClick={onSecondaryCtaClick}
                   variant="outline"
                   size="lg"
-                  className="bg-white/[0.04] hover:bg-white/[0.09] text-[#E8E6E3] hover:text-white font-semibold tracking-wide border border-white/15 hover:border-white/30 transition-all duration-300 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_8px_24px_rgba(0,0,0,0.4)] text-base sm:text-lg px-8 py-6 rounded-2xl"
+                  className="bg-black/[0.04] dark:bg-white/[0.04] hover:bg-black/[0.08] dark:hover:bg-white/[0.09] text-[#09090B] dark:text-[#E8E6E3] hover:text-black dark:hover:text-white font-semibold tracking-wide border border-black/10 dark:border-white/15 hover:border-black/20 dark:hover:border-white/30 transition-all duration-300 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.8),0_8px_24px_rgba(0,0,0,0.06)] dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_8px_24px_rgba(0,0,0,0.4)] text-base sm:text-lg px-8 py-6 rounded-2xl"
                 >
                   {secondaryCtaLabel}
                 </Button>
@@ -158,9 +161,9 @@ export default function LiquidMetalHero({
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.3 }}
               >
-                <Card className="liquid-glass-card rounded-2xl p-0 overflow-hidden border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
+                <Card className="liquid-glass-card rounded-2xl p-0 overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
                   <div className="py-5 px-4 sm:px-6">
-                    <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08] gap-y-3 sm:gap-y-0">
+                    <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-black/[0.06] dark:divide-white/[0.08] gap-y-3 sm:gap-y-0">
                       {features.map((feature, index) => (
                         <motion.div 
                           key={index}
@@ -173,7 +176,7 @@ export default function LiquidMetalHero({
                           }}
                         >
                           <span className="w-2 h-2 rounded-full bg-[#FF6B1A] shadow-[0_0_8px_#FF6B1A] shrink-0" />
-                          <p className="text-neutral-200 font-medium text-xs sm:text-sm tracking-normal">
+                          <p className="text-neutral-800 dark:text-neutral-200 font-medium text-xs sm:text-sm tracking-normal">
                             {feature}
                           </p>
                         </motion.div>

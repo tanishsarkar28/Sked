@@ -8,9 +8,10 @@ import { LiveMockup } from '@/components/LiveMockup';
 import { WidgetPreview } from '@/components/WidgetPreview';
 import { DeveloperCard } from '@/components/DeveloperCard';
 import { Footer } from '@/components/Footer';
+import { ThemeProvider } from '@/context/ThemeContext';
 import { Analytics } from '@vercel/analytics/react';
 
-export default function App() {
+function AppContent() {
   const [platform, setPlatform] = useState<'android' | 'ios'>('android');
 
   const scrollToInstall = (targetPlatform: 'android' | 'ios' = 'android') => {
@@ -30,11 +31,11 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0A0A0A] text-[#E8E6E3] font-['Inter'] relative selection:bg-[#FF6B1A] selection:text-[#0A0A0A] overflow-hidden">
+    <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#0A0A0A] text-[#09090B] dark:text-[#E8E6E3] font-['Inter'] relative selection:bg-[#FF6B1A] selection:text-[#0A0A0A] overflow-hidden transition-colors duration-300">
       {/* Ambient Liquid Glow Orbs */}
-      <div className="absolute top-[28%] -left-40 w-[480px] h-[480px] bg-[#FF6B1A]/10 liquid-glow-orb pointer-events-none" />
-      <div className="absolute top-[52%] -right-40 w-[480px] h-[480px] bg-sky-500/10 liquid-glow-orb pointer-events-none" />
-      <div className="absolute top-[78%] left-1/4 w-[520px] h-[520px] bg-[#FF6B1A]/5 liquid-glow-orb pointer-events-none" />
+      <div className="absolute top-[28%] -left-40 w-[480px] h-[480px] bg-[#FF6B1A]/8 dark:bg-[#FF6B1A]/10 liquid-glow-orb pointer-events-none" />
+      <div className="absolute top-[52%] -right-40 w-[480px] h-[480px] bg-sky-500/8 dark:bg-sky-500/10 liquid-glow-orb pointer-events-none" />
+      <div className="absolute top-[78%] left-1/4 w-[520px] h-[520px] bg-[#FF6B1A]/4 dark:bg-[#FF6B1A]/5 liquid-glow-orb pointer-events-none" />
 
       {/* Navigation */}
       <Navbar onInstallClick={scrollToInstall} />
@@ -92,5 +93,13 @@ export default function App() {
       {/* Vercel Analytics */}
       <Analytics />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <AppContent />
+    </ThemeProvider>
   );
 }
