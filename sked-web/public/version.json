@@ -1,13 +1,13 @@
 {
-  "versionCode": 35,
-  "versionName": "1.6.4",
+  "versionCode": 36,
+  "versionName": "1.7.0",
   "minSupportedVersion": 1,
-  "releaseNotes": "• Fixed UMS exam & seating plan sync\n• Seamless datesheet updates",
+  "releaseNotes": "• Added full Light & Dark mode support across app and widgets\n• Added Appearance switcher (System / Dark / Light)\n• Real-time schedule indicators & widget updates",
   "apkUrl": "https://sked-gold.vercel.app/downloads/sked-android.apk",
   "ipaUrl": "https://sked-gold.vercel.app/downloads/sked-ios.ipa",
   "directDownloadUrl": "/downloads/sked-android.apk",
   "directIpaDownloadUrl": "/downloads/sked-ios.ipa",
   "fileSize": "14.3 MB",
   "ipaFileSize": "7.6 MB",
-  "updatedAt": "2026-11-16"
+  "updatedAt": "2026-11-27"
 }
