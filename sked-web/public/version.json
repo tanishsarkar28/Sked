@@ -1,13 +1,13 @@
 {
-  "versionCode": 36,
-  "versionName": "1.7.0",
+  "versionCode": 37,
+  "versionName": "1.7.1",
   "minSupportedVersion": 1,
-  "releaseNotes": "• Added full Light & Dark mode support across app and widgets\n• Added Appearance switcher (System / Dark / Light)\n• Real-time schedule indicators & widget updates",
+  "releaseNotes": "• Added independent Widget Theme toggle (Match App / Dark / Light)\n• Instant home screen widget live re-theming\n• Real-time schedule status indicators",
   "apkUrl": "https://sked-gold.vercel.app/downloads/sked-android.apk",
   "ipaUrl": "https://sked-gold.vercel.app/downloads/sked-ios.ipa",
   "directDownloadUrl": "/downloads/sked-android.apk",
   "directIpaDownloadUrl": "/downloads/sked-ios.ipa",
   "fileSize": "14.3 MB",
   "ipaFileSize": "7.6 MB",
-  "updatedAt": "2026-11-27"
+  "updatedAt": "2026-11-28"
 }
