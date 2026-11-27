@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import LiquidMetalHero from '@/components/ui/liquid-metal-hero';
+import { HeroTrustPill } from '@/components/HeroTrustPill';
 import { Navbar } from '@/components/Navbar';
 import { InstallSteps } from '@/components/InstallSteps';
 import { FeatureShowcase } from '@/components/FeatureShowcase';
@@ -58,6 +59,7 @@ export default function App() {
           }
           onPrimaryCtaClick={handleDownloadAndroid}
           onSecondaryCtaClick={handleDownloadIos}
+          trustBadge={<HeroTrustPill />}
           features={[
             "100% On-Device & Private",
             "Zero LPU Touch Logouts",

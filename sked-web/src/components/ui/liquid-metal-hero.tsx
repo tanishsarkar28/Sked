@@ -15,6 +15,7 @@ interface LiquidMetalHeroProps {
   onPrimaryCtaClick: () => void;
   onSecondaryCtaClick?: () => void;
   features?: string[];
+  trustBadge?: React.ReactNode;
 }
 
 export default function LiquidMetalHero({
@@ -26,6 +27,7 @@ export default function LiquidMetalHero({
   onPrimaryCtaClick,
   onSecondaryCtaClick,
   features = [],
+  trustBadge,
 }: LiquidMetalHeroProps) {
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -137,6 +139,15 @@ export default function LiquidMetalHero({
               </motion.div>
             )}
           </motion.div>
+
+          {trustBadge && (
+            <motion.div 
+              className="flex justify-center pt-1 sm:pt-2"
+              variants={itemVariants}
+            >
+              {trustBadge}
+            </motion.div>
+          )}
           
           {features.length > 0 && (
             <motion.div 
