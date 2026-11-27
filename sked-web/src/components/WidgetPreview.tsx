@@ -46,10 +46,10 @@ export const WidgetPreview: React.FC = () => {
 
   const statusColor = (s: string) => {
     switch (s) {
-      case 'LIVE': return { dot: 'bg-[#FF6B1A]', text: 'text-[#FF6B1A]' };
-      case 'NEXT': return { dot: 'bg-[#FF8533]', text: 'text-[#FF8533]' };
+      case 'LIVE': return { dot: 'bg-emerald-500', text: 'text-emerald-400' };
+      case 'NEXT': return { dot: 'bg-[#FF6B1A]', text: 'text-[#FF6B1A]' };
       case 'DONE': return { dot: 'bg-[#3A3A3A]', text: 'text-[#7A7774]' };
-      default: return { dot: 'bg-[#818CF8]', text: 'text-[#818CF8]' };
+      default: return { dot: 'bg-[#FF6B1A]', text: 'text-[#FF6B1A]' };
     }
   };
 

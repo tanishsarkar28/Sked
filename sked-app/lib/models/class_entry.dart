@@ -121,7 +121,7 @@ class ClassEntry {
   bool isOngoingNow(int nowMinutes) {
     final s = startMinutes;
     final e = endMinutes;
-    return s > 0 && e > 0 && nowMinutes >= s && nowMinutes <= e;
+    return s > 0 && e > 0 && nowMinutes >= s && nowMinutes < e;
   }
 
   @override
