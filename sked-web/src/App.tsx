@@ -42,7 +42,6 @@ export default function App() {
       {/* Liquid Metal Hero Section */}
       <div className="pt-20 sm:pt-24">
         <LiquidMetalHero
-          badge="✨ SKED FOR LPU • ANDROID & iOS COMPANION"
           title="Never Miss A Class Again"
           subtitle="Real-time class schedule, live departures widget, zero LPU Touch logouts, and pure relaxation on Sundays. 100% on-device, zero SaaS clutter, zero tracking."
           primaryCtaLabel={
