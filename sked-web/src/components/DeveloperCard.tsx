@@ -45,9 +45,13 @@ export const DeveloperCard: React.FC = () => {
 
       <Card className="liquid-glass-card p-8 rounded-3xl shadow-2xl relative overflow-hidden backdrop-blur-2xl">
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 mb-8 text-center sm:text-left">
-          {/* Monogram Avatar */}
-          <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-[#FF6B1A]/25 to-[#FF6B1A]/5 border border-[#FF6B1A]/40 shadow-[inset_0_1px_2px_rgba(255,255,255,0.3),0_8px_24px_rgba(255,107,26,0.25)] flex items-center justify-center text-[#FF6B1A] font-['Barlow_Condensed'] font-bold text-3xl shrink-0">
-            TS
+          {/* Developer Photo */}
+          <div className="relative w-20 h-20 rounded-3xl overflow-hidden border-2 border-[#FF6B1A]/50 shadow-[0_8px_28px_rgba(255,107,26,0.35)] shrink-0 bg-[#0A0A0A] group">
+            <img 
+              src="/assets/tanish_sarkar.jpg" 
+              alt="Tanish Sarkar" 
+              className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-300"
+            />
           </div>
 
           <div className="space-y-1.5 flex-1">
