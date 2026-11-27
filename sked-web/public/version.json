@@ -1,8 +1,8 @@
 {
-  "versionCode": 37,
-  "versionName": "1.7.1",
+  "versionCode": 38,
+  "versionName": "1.7.2",
   "minSupportedVersion": 1,
-  "releaseNotes": "• Added independent Widget Theme toggle (Match App / Dark / Light)\n• Instant home screen widget live re-theming\n• Real-time schedule status indicators",
+  "releaseNotes": "• Animated Sky Theme Toggle on Dashboard (Day/Night sun & moon)\n• Dashboard-exclusive theme control\n• Independent widget theming & fast sync",
   "apkUrl": "https://sked-gold.vercel.app/downloads/sked-android.apk",
   "ipaUrl": "https://sked-gold.vercel.app/downloads/sked-ios.ipa",
   "directDownloadUrl": "/downloads/sked-android.apk",
