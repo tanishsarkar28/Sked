@@ -42,7 +42,13 @@ Bypass the agonizingly slow UMS leave portal with a native on-device submission 
 Privacy-first, anonymous telemetry powered by Upstash Redis on Vercel Edge:
 - **Live Metrics**: Total active installs, Daily Active Users (DAU), and Glance home widget background refresh ticks.
 - **Student Demographics Radar**: Real-time distribution across student cohorts (Batch 2026 1st Year through Batch 2023 4th Year & Postgraduates) and degree streams (Computer Science, Business, Electrical, Mechanical, Biotech, Pharma, Law, Design).
-- **Executive System Console**: Built-in on-device diagnostics console with active node hardware and cache telemetry.
+- **Resilient Device Diagnostics**: Built-in on-device diagnostics with hardware stats, sync cache integrity checks, and local telemetry heartbeat.
+
+### 🤝 Dynamic Campus Trust Badge
+Live student adoption pill on the web landing page dynamically bound to telemetry data (`180+`, `190+`, `200+` students across LPU campus) with an emerald real-time pulsing heartbeat.
+
+### 📲 Desktop Scan-to-Download Lightbox
+For users browsing on desktop or laptop, an interactive scan-to-phone QR card pops up into a high-contrast viewfinder lightbox, enabling instant direct-to-phone APK downloads without typing links. Automatically hidden on mobile devices.
 
 ### 🛡️ LPU Touch Compatible (Zero Session Conflict)
 Pure Web UMS timetable scraping with zero mobile webservice calls. Keeps your official **LPU Touch** mobile app permanently logged in without single-device session invalidations.
@@ -68,6 +74,9 @@ Sked/
 ├── sked-android/          Native Android app (Primary — Kotlin + Jetpack Compose)
 │   ├── MainActivity.kt          Dashboard, Login, Class Cards, Update Dialog, SSO Bridge
 │   ├── TimetableParser.kt       On-device HTML timetable extractor (no server needed)
+│   ├── AutoSyncManager.kt       Background session validation & timetable sync
+│   ├── LazySyncManager.kt       Resilient on-demand refresh & offline cache checks
+│   ├── BugReportDialog.kt       In-app feedback & bug reporting dialog
 │   ├── AboutDeveloperDialog.kt  Developer info + manual update check
 │   ├── exam/
 │   │   ├── ExamParser.kt        Datesheet & seating plan extractor (studentums & classic)
@@ -89,18 +98,19 @@ Sked/
 │
 ├── sked-app/              Flutter mobile client (iOS .IPA + cross-platform)
 │   ├── lib/main.dart
-│   ├── lib/screens/            dashboard_screen, exam_screen, login_screen
-│   ├── lib/services/           timetable_parser.dart, exam_parser.dart, update_service.dart
+│   ├── lib/screens/            dashboard_screen, exam_screen, leave_screen, leave_slip_screen, login_screen
+│   ├── lib/services/           timetable_parser.dart, exam_parser.dart, leave_submit_engine.dart, leave_parser.dart, update_service.dart
 │   ├── lib/theme/app_theme.dart
-│   └── lib/widgets/class_card.dart
+│   └── lib/widgets/            class_card.dart, barcode_widget.dart, ums_auth_bridge_sheet.dart
 │
 ├── sked-web/              Landing page & download portal (Vite + React + TypeScript)
 │   ├── api/
 │   │   └── telemetry.js        Serverless Upstash Redis telemetry pipeline (Vercel Edge)
 │   ├── src/App.tsx
-│   ├── src/components/         Navbar, Hero, LiveMockup, WidgetPreview,
-│   │                           FeatureShowcase, InstallSteps, DeveloperCard
+│   ├── src/components/         Navbar, HeroTrustPill, LiveMockup, WidgetPreview,
+│   │                           FeatureShowcase, InstallSteps, DeveloperCard, Footer
 │   └── public/
+│       ├── promo/              sked_qr_poster_3d.jpg, sked_qr_poster_studio.jpg
 │       ├── version.json        OTA update metadata (bump this to push updates)
 │       └── downloads/          sked-android.apk, sked-ios.ipa
 ```
@@ -261,17 +271,23 @@ The Jetpack Glance widget brings your schedule directly to your home screen:
 |:---|:---|
 | `MainActivity.kt` | Main Compose UI — dashboard, login, cards, update dialog, SSO Bridge |
 | `TimetableParser.kt` | On-device HTML table extraction from UMS |
+| `AutoSyncManager.kt` | Background session validation & automatic timetable sync |
 | `ExamParser.kt` | Examination datesheet & seating plan parser (Next.js & classic) |
 | `ExamScreen.kt` | Exam Radar hero card, countdown chips, and MTE/ETE cards |
 | `LeaveScreen.kt` | Hostel leave dashboard, approval badge, and 1-tap submission sheet |
 | `LeaveSlipScreen.kt` | Turnstile gate pass barcode generator & verified slip renderer |
 | `LeaveSubmitEngine.kt` | Native on-device UMS leave POST submission engine |
+| `BugReportDialog.kt` | In-app feedback & bug reporting dialog |
 | `TelemetryManager.kt` | Anonymous Upstash Redis cloud telemetry & local node diagnostics |
 | `api/telemetry.js` | Serverless Upstash Redis pipeline (installs, DAU, cohorts, depts) |
 | `TimetableWidget.kt` | Jetpack Glance home-screen widget |
 | `TimetableRefreshWorker.kt` | Background widget refresh worker |
 | `AppUpdateManager.kt` | In-app OTA update — fetch, download, install APK |
 | `AboutDeveloperDialog.kt` | Developer info + manual update check button |
+| `leave_screen.dart` | Hostel leave dashboard & 1-tap application (iOS / Flutter) |
+| `leave_slip_screen.dart` | Turnstile gate pass barcode generator & slip view (iOS / Flutter) |
+| `HeroTrustPill.tsx` | Real-time auto-counting student adoption trust badge |
+| `InstallSteps.tsx` | Interactive installation hub with enlarged QR lightbox & ADB snippet |
 | `version.json` | OTA update metadata — bump to push new versions |
 
 ---
