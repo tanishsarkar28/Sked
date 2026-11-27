@@ -11,7 +11,9 @@ import {
   ShieldCheck, 
   Sparkles,
   AlertCircle,
-  QrCode
+  QrCode,
+  X,
+  ZoomIn
 } from 'lucide-react';
 
 const AndroidIcon = ({ className }: { className?: string }) => (
@@ -42,6 +44,17 @@ export const InstallSteps: React.FC<InstallStepsProps> = ({
   const [copiedAdb, setCopiedAdb] = useState(false);
   const [copiedIpa, setCopiedIpa] = useState(false);
   const [downloadToast, setDownloadToast] = useState<string | null>(null);
+  const [isQrModalOpen, setIsQrModalOpen] = useState(false);
+
+  React.useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsQrModalOpen(false);
+    };
+    if (isQrModalOpen) {
+      window.addEventListener('keydown', handleKeyDown);
+    }
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isQrModalOpen]);
 
   const [versionData, setVersionData] = useState<{
     versionName: string;
@@ -275,15 +288,27 @@ export const InstallSteps: React.FC<InstallStepsProps> = ({
             </Card>
 
             {/* Desktop Scan-to-Download Card */}
-            <Card className="bg-white/[0.03] backdrop-blur-xl border border-white/10 p-5 rounded-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] mt-4 hidden sm:flex items-center gap-4 hover:border-[#FF6B1A]/40 transition-colors">
-              <div className="w-16 h-16 bg-white p-1 rounded-xl shrink-0 shadow-lg border border-[#FF6B1A]/30">
+            <Card 
+              onClick={() => setIsQrModalOpen(true)}
+              className="bg-white/[0.03] backdrop-blur-xl border border-white/10 p-5 rounded-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] mt-4 hidden sm:flex items-center gap-4 hover:border-[#FF6B1A]/60 hover:bg-white/[0.05] cursor-pointer group transition-all duration-300"
+              title="Click to enlarge QR code"
+            >
+              <div className="relative w-16 h-16 bg-white p-1 rounded-xl shrink-0 shadow-lg border border-[#FF6B1A]/30 group-hover:scale-105 group-hover:border-[#FF6B1A] transition-all">
                 <img src="/assets/sked_qr.png" alt="Scan to Download SKED" className="w-full h-full object-contain rounded-lg" />
+                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 rounded-xl flex items-center justify-center transition-opacity">
+                  <ZoomIn className="w-5 h-5 text-white drop-shadow" />
+                </div>
               </div>
-              <div className="space-y-1">
-                <span className="text-xs font-semibold text-[#FF6B1A] flex items-center gap-1.5 font-['Barlow_Condensed'] tracking-wide">
-                  <QrCode className="w-3.5 h-3.5" />
-                  DESKTOP USER? SCAN WITH PHONE
-                </span>
+              <div className="space-y-1 flex-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold text-[#FF6B1A] flex items-center gap-1.5 font-['Barlow_Condensed'] tracking-wide">
+                    <QrCode className="w-3.5 h-3.5" />
+                    DESKTOP USER? SCAN WITH PHONE
+                  </span>
+                  <span className="text-[10px] font-mono text-neutral-400 group-hover:text-[#FF6B1A] transition-colors flex items-center gap-1">
+                    <ZoomIn className="w-3 h-3" /> CLICK TO ENLARGE
+                  </span>
+                </div>
                 <p className="text-xs text-neutral-300 leading-relaxed font-sans">
                   Point your phone camera or Google Lens at this code to download the APK directly onto your phone.
                 </p>
@@ -498,15 +523,27 @@ export const InstallSteps: React.FC<InstallStepsProps> = ({
             </Card>
 
             {/* Desktop Scan-to-Download Card for iOS */}
-            <Card className="bg-white/[0.03] backdrop-blur-xl border border-white/10 p-5 rounded-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] mt-4 hidden sm:flex items-center gap-4 hover:border-sky-500/40 transition-colors">
-              <div className="w-16 h-16 bg-white p-1 rounded-xl shrink-0 shadow-lg border border-sky-500/30">
+            <Card 
+              onClick={() => setIsQrModalOpen(true)}
+              className="bg-white/[0.03] backdrop-blur-xl border border-white/10 p-5 rounded-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] mt-4 hidden sm:flex items-center gap-4 hover:border-sky-500/60 hover:bg-white/[0.05] cursor-pointer group transition-all duration-300"
+              title="Click to enlarge QR code"
+            >
+              <div className="relative w-16 h-16 bg-white p-1 rounded-xl shrink-0 shadow-lg border border-sky-500/30 group-hover:scale-105 group-hover:border-sky-500 transition-all">
                 <img src="/assets/sked_qr.png" alt="Scan to Download SKED" className="w-full h-full object-contain rounded-lg" />
+                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 rounded-xl flex items-center justify-center transition-opacity">
+                  <ZoomIn className="w-5 h-5 text-white drop-shadow" />
+                </div>
               </div>
-              <div className="space-y-1">
-                <span className="text-xs font-semibold text-sky-400 flex items-center gap-1.5 font-['Barlow_Condensed'] tracking-wide">
-                  <QrCode className="w-3.5 h-3.5" />
-                  DESKTOP USER? SCAN WITH IPHONE
-                </span>
+              <div className="space-y-1 flex-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold text-sky-400 flex items-center gap-1.5 font-['Barlow_Condensed'] tracking-wide">
+                    <QrCode className="w-3.5 h-3.5" />
+                    DESKTOP USER? SCAN WITH IPHONE
+                  </span>
+                  <span className="text-[10px] font-mono text-neutral-400 group-hover:text-sky-400 transition-colors flex items-center gap-1">
+                    <ZoomIn className="w-3 h-3" /> CLICK TO ENLARGE
+                  </span>
+                </div>
                 <p className="text-xs text-neutral-300 leading-relaxed font-sans">
                   Point your iPhone camera at this code to open the download page directly in mobile Safari.
                 </p>
@@ -562,6 +599,70 @@ export const InstallSteps: React.FC<InstallStepsProps> = ({
                 </div>
               </Card>
             ))}
+          </div>
+        </div>
+      )}
+
+      {/* Enlarged QR Code Modal */}
+      {isQrModalOpen && (
+        <div 
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
+          onClick={() => setIsQrModalOpen(false)}
+        >
+          <div 
+            className="relative w-full max-w-sm rounded-3xl bg-[#0D0F17] border border-[#FF6B1A]/40 p-6 sm:p-8 shadow-[0_0_60px_rgba(255,107,26,0.25)] text-center animate-in zoom-in-95 duration-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Close Button */}
+            <button
+              onClick={() => setIsQrModalOpen(false)}
+              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/[0.06] hover:bg-white/[0.15] border border-white/10 flex items-center justify-center text-neutral-400 hover:text-white transition-colors"
+              aria-label="Close modal"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            {/* Header */}
+            <div className="space-y-1.5 mb-5">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FF6B1A] font-['Barlow_Condensed'] tracking-widest uppercase bg-[#FF6B1A]/10 border border-[#FF6B1A]/20 px-3 py-1 rounded-full">
+                <QrCode className="w-3.5 h-3.5" />
+                INSTANT SCAN & INSTALL
+              </span>
+              <h3 className="text-xl font-bold font-['Barlow_Condensed'] text-white tracking-wide">
+                Scan with your Phone
+              </h3>
+              <p className="text-xs text-neutral-400 max-w-xs mx-auto">
+                Point any phone camera or Google Lens to download {activeTab === 'android' ? 'the Android APK' : 'the iOS .IPA'} directly.
+              </p>
+            </div>
+
+            {/* Enlarged Scannable QR Code */}
+            <div className="relative mx-auto w-64 h-64 sm:w-72 sm:h-72 bg-white p-3 rounded-2xl shadow-2xl border-2 border-[#FF6B1A]/40 flex items-center justify-center group">
+              {/* Corner Viewfinder Accents */}
+              <span className="absolute -top-1.5 -left-1.5 w-6 h-6 border-t-4 border-l-4 border-[#FF6B1A] rounded-tl pointer-events-none" />
+              <span className="absolute -top-1.5 -right-1.5 w-6 h-6 border-t-4 border-r-4 border-[#FF6B1A] rounded-tr pointer-events-none" />
+              <span className="absolute -bottom-1.5 -left-1.5 w-6 h-6 border-b-4 border-l-4 border-[#FF6B1A] rounded-bl pointer-events-none" />
+              <span className="absolute -bottom-1.5 -right-1.5 w-6 h-6 border-b-4 border-r-4 border-[#FF6B1A] rounded-br pointer-events-none" />
+
+              <img 
+                src="/assets/sked_qr.png" 
+                alt="SKED Large QR Code" 
+                className="w-full h-full object-contain rounded-xl"
+              />
+            </div>
+
+            {/* Footer Direct URL & Actions */}
+            <div className="mt-5 space-y-3">
+              <div className="text-xs font-mono text-neutral-400 bg-white/[0.04] py-1.5 px-3 rounded-xl border border-white/10 select-all">
+                https://sked-gold.vercel.app/
+              </div>
+              <button
+                onClick={() => setIsQrModalOpen(false)}
+                className="w-full py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-xs font-semibold text-neutral-300 transition-colors"
+              >
+                Done / Close
+              </button>
+            </div>
           </div>
         </div>
       )}
