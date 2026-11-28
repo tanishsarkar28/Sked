@@ -245,11 +245,11 @@ export function LiquidNavbar({
   const audio = React.useRef<AudioContext | null>(null)
   const st = React.useRef(makeState())
   const [gl, setGl] = React.useState<"on" | "off">("on")
-  const [refract, setRefract] = React.useState(false)
+  const [refract] = React.useState(() => supportsRefraction())
   const [fx, setFx] = React.useState({ i: -1, n: 0 })
   const dark = tone === "dark" ? 1 : 0
   const darkRef = React.useRef(dark)
-  darkRef.current = dark
+  React.useEffect(() => { darkRef.current = dark }, [dark])
 
   /* ---- drawing ---- */
   const draw = React.useCallback(() => {
@@ -417,7 +417,6 @@ export function LiquidNavbar({
   }, [current, loop])
 
   React.useEffect(() => {
-    setRefract(supportsRefraction())
     const s = st.current
     s.reduce = !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
     const cv = canvasRef.current
@@ -440,7 +439,7 @@ export function LiquidNavbar({
 
   React.useLayoutEffect(() => { measure() }, [measure, items.length, compact])
   const measureRef = React.useRef(measure)
-  measureRef.current = measure
+  React.useEffect(() => { measureRef.current = measure }, [measure])
   React.useEffect(() => {
     let lastW = -1
     const ro = new ResizeObserver(() => {
@@ -469,7 +468,7 @@ export function LiquidNavbar({
     const b = el.getBoundingClientRect()
     return local(b.left + b.width / 2, b.top + b.height / 2)
   }
-  const plip = () => {
+  const plip = React.useCallback(() => {
     if (!sound) return
     try {
       const AC = window.AudioContext || (window as any).webkitAudioContext
@@ -478,7 +477,7 @@ export function LiquidNavbar({
       const o = ctx.createOscillator()
       const g = ctx.createGain()
       o.type = "sine"
-      o.frequency.setValueAtTime(420 + Math.random() * 80, t)
+      o.frequency.setValueAtTime(420 + ((t * 100) % 80), t)
       o.frequency.exponentialRampToValueAtTime(1500, t + 0.07)
       g.gain.setValueAtTime(0.0001, t)
       g.gain.exponentialRampToValueAtTime(0.16, t + 0.008)
@@ -487,7 +486,7 @@ export function LiquidNavbar({
       o.start(t)
       o.stop(t + 0.18)
     } catch {}
-  }
+  }, [sound])
 
   const select = (i: number) => {
     const kind = items[i]?.fx ?? (items[i]?.icon ? "pop" : "none")

@@ -7,7 +7,7 @@ interface NavbarProps {
   onInstallClick?: (platform?: 'android' | 'ios') => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onInstallClick }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onInstallClick: _onInstallClick }) => {
   const [activeTab, setActiveTab] = useState(0);
   const { theme } = useTheme();
 

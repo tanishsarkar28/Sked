@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
-import { useTheme } from '@/context/ThemeContext';
+import { ThemeContext } from '@/context/ThemeContext';
 
 export interface SkyToggleProps {
   checked?: boolean;
@@ -16,12 +16,7 @@ const Switch: React.FC<SkyToggleProps> = ({
   className = '',
 }) => {
   // Use theme from context if present, or fallback to internal state
-  let themeContext: ReturnType<typeof useTheme> | null = null;
-  try {
-    themeContext = useTheme();
-  } catch {
-    // Rendered outside ThemeProvider
-  }
+  const themeContext = React.useContext(ThemeContext) ?? null;
 
   const [internalChecked, setInternalChecked] = React.useState(false);
 
