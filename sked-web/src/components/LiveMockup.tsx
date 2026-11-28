@@ -146,28 +146,28 @@ export const LiveMockup: React.FC = () => {
     switch (status) {
       case 'ON GOING':
         return {
-          pill: 'text-emerald-400 bg-emerald-500/15 border-emerald-500',
+          pill: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 dark:bg-emerald-500/15 border-emerald-500/40 dark:border-emerald-500',
           bar: 'border-l-emerald-500',
-          border: 'border-emerald-500/40',
+          border: 'border-emerald-500/30 dark:border-emerald-500/40',
         };
       case 'UPCOMING':
         return {
-          pill: 'text-[#FF8533] bg-[#FF8533]/15 border-[#FF8533]',
+          pill: 'text-[#EA580C] dark:text-[#FF8533] bg-[#FF8533]/10 dark:bg-[#FF8533]/15 border-[#FF8533]/40 dark:border-[#FF8533]',
           bar: 'border-l-[#FF8533]',
-          border: 'border-[#252525]',
+          border: 'border-black/10 dark:border-[#252525]',
         };
       case 'PENDING':
         return {
-          pill: 'text-[#818CF8] bg-[#818CF8]/15 border-[#818CF8]/60',
+          pill: 'text-[#6366F1] dark:text-[#818CF8] bg-[#818CF8]/10 dark:bg-[#818CF8]/15 border-[#818CF8]/40 dark:border-[#818CF8]/60',
           bar: 'border-l-[#818CF8]/70',
-          border: 'border-[#252525]',
+          border: 'border-black/10 dark:border-[#252525]',
         };
       case 'OVER':
       default:
         return {
-          pill: 'text-[#71717A] bg-[#27272A]/40 border-[#3F3F46]',
-          bar: 'border-l-[#383838]',
-          border: 'border-[#252525]',
+          pill: 'text-[#71717A] bg-black/5 dark:bg-[#27272A]/40 border-black/10 dark:border-[#3F3F46]',
+          bar: 'border-l-neutral-300 dark:border-l-[#383838]',
+          border: 'border-black/10 dark:border-[#252525]',
         };
     }
   };
@@ -245,7 +245,7 @@ export const LiveMockup: React.FC = () => {
                 SKED<span className="text-[#09090B] dark:text-[#E8E6E3] transition-colors duration-200">.</span>
               </span>
             </div>
-            <div className="flex items-center gap-3 text-[#7A7774]">
+            <div className="flex items-center gap-3 text-[#71717A] dark:text-[#7A7774]">
               <button 
                 onClick={handleSyncClick} 
                 className="hover:text-[#FF6B1A] transition-colors"
@@ -255,7 +255,7 @@ export const LiveMockup: React.FC = () => {
               </button>
               <button 
                 onClick={() => setActiveView(activeView === 'timetable' ? 'exams' : 'timetable')}
-                className="hover:text-[#E8E6E3] transition-colors"
+                className="hover:text-[#09090B] dark:hover:text-[#E8E6E3] transition-colors"
                 title="Toggle Dashboard View"
               >
                 <LayoutGrid className="w-4 h-4" />
@@ -265,19 +265,19 @@ export const LiveMockup: React.FC = () => {
           </div>
 
           {/* User Registration Row */}
-          <div className="flex items-center justify-between px-3 mb-3 py-2 bg-white/[0.04] backdrop-blur-md rounded-2xl border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]">
+          <div className="flex items-center justify-between px-3 mb-3 py-2 bg-black/[0.03] dark:bg-white/[0.04] backdrop-blur-md rounded-2xl border border-black/10 dark:border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]">
             <div>
-              <span className="text-[10px] font-mono font-bold text-[#7A7774] block">
+              <span className="text-[10px] font-mono font-bold text-[#71717A] dark:text-[#7A7774] block">
                 REG: 1240XXXX • SEC K24RL
               </span>
-              <span className="text-xs font-bold text-[#E8E6E3] font-['Barlow_Condensed'] tracking-wide">
+              <span className="text-xs font-bold text-[#09090B] dark:text-[#E8E6E3] font-['Barlow_Condensed'] tracking-wide">
                 {activeView === 'timetable' && (selectedDay === 'SUN' ? 'Sunday • Relax' : `${selectedDay} Schedule`)}
                 {activeView === 'exams' && 'Datesheet & Seating Radar'}
                 {activeView === 'leave' && 'Hostel Leave Application'}
                 {activeView === 'slip' && 'Active Hostel Gate Pass Slip'}
               </span>
             </div>
-            <span className="text-[9px] font-mono text-[#FF6B1A] bg-[#FF6B1A]/10 border border-[#FF6B1A]/30 px-2 py-0.5 rounded flex items-center gap-1">
+            <span className="text-[9px] font-mono font-bold text-[#FF6B1A] bg-[#FF6B1A]/10 border border-[#FF6B1A]/30 px-2 py-0.5 rounded flex items-center gap-1">
               <Sparkles className="w-2.5 h-2.5" />
               SYNC: 1.5s
             </span>
@@ -291,19 +291,19 @@ export const LiveMockup: React.FC = () => {
               className={`p-3 rounded-2xl border text-left transition-all duration-300 ${
                 activeView === 'timetable'
                   ? 'bg-gradient-to-br from-[#FF6B1A]/25 via-[#FF6B1A]/10 to-transparent border-[#FF6B1A]/70 shadow-[inset_0_1px_2px_rgba(255,255,255,0.35),0_8px_24px_rgba(255,107,26,0.25)]'
-                  : 'bg-white/[0.04] backdrop-blur-md border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] hover:border-white/25 hover:bg-white/[0.07]'
+                  : 'bg-black/[0.03] dark:bg-white/[0.04] backdrop-blur-md border-black/10 dark:border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] hover:border-black/20 dark:hover:border-white/25 hover:bg-black/[0.05] dark:hover:bg-white/[0.07]'
               }`}
             >
               <div className="flex items-center justify-between mb-1">
-                <CalendarClock className={`w-4 h-4 ${activeView === 'timetable' ? 'text-[#FF6B1A]' : 'text-[#A1A1AA]'}`} />
-                <span className="text-[9px] font-mono px-2 py-0.5 rounded-full bg-white/[0.06] text-[#E8E6E3] border border-white/10 shadow-inner">
+                <CalendarClock className={`w-4 h-4 ${activeView === 'timetable' ? 'text-[#FF6B1A]' : 'text-[#71717A] dark:text-[#A1A1AA]'}`} />
+                <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/[0.06] text-[#EA580C] dark:text-[#E8E6E3] border border-[#FF6B1A]/20 dark:border-white/10 shadow-inner">
                   5 TODAY
                 </span>
               </div>
-              <div className="font-['Barlow_Condensed'] font-bold text-sm text-[#E8E6E3] tracking-wide leading-none mb-0.5">
+              <div className="font-['Barlow_Condensed'] font-bold text-sm text-[#09090B] dark:text-[#E8E6E3] tracking-wide leading-none mb-0.5">
                 TIMETABLE
               </div>
-              <div className="text-[10px] font-mono text-[#7A7774]">
+              <div className="text-[10px] font-mono text-[#71717A] dark:text-[#7A7774]">
                 1 On Going
               </div>
             </button>
@@ -314,19 +314,19 @@ export const LiveMockup: React.FC = () => {
               className={`p-3 rounded-2xl border text-left transition-all duration-300 ${
                 activeView === 'exams'
                   ? 'bg-gradient-to-br from-[#FF6B1A]/25 via-[#FF6B1A]/10 to-transparent border-[#FF6B1A]/70 shadow-[inset_0_1px_2px_rgba(255,255,255,0.35),0_8px_24px_rgba(255,107,26,0.25)]'
-                  : 'bg-white/[0.04] backdrop-blur-md border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] hover:border-white/25 hover:bg-white/[0.07]'
+                  : 'bg-black/[0.03] dark:bg-white/[0.04] backdrop-blur-md border-black/10 dark:border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] hover:border-black/20 dark:hover:border-white/25 hover:bg-black/[0.05] dark:hover:bg-white/[0.07]'
               }`}
             >
               <div className="flex items-center justify-between mb-1">
-                <GraduationCap className={`w-4 h-4 ${activeView === 'exams' ? 'text-[#FF6B1A]' : 'text-[#A1A1AA]'}`} />
-                <span className="text-[9px] font-mono px-2 py-0.5 rounded-full bg-[#818CF8]/15 text-[#818CF8] border border-[#818CF8]/30 shadow-inner">
+                <GraduationCap className={`w-4 h-4 ${activeView === 'exams' ? 'text-[#FF6B1A]' : 'text-[#71717A] dark:text-[#A1A1AA]'}`} />
+                <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#818CF8]/15 text-[#6366F1] dark:text-[#818CF8] border border-[#818CF8]/30 shadow-inner">
                   3 EXAMS
                 </span>
               </div>
-              <div className="font-['Barlow_Condensed'] font-bold text-sm text-[#E8E6E3] tracking-wide leading-none mb-0.5">
+              <div className="font-['Barlow_Condensed'] font-bold text-sm text-[#09090B] dark:text-[#E8E6E3] tracking-wide leading-none mb-0.5">
                 EXAM RADAR
               </div>
-              <div className="text-[10px] font-mono text-[#7A7774]">
+              <div className="text-[10px] font-mono text-[#71717A] dark:text-[#7A7774]">
                 Next in 8d
               </div>
             </button>
@@ -337,19 +337,19 @@ export const LiveMockup: React.FC = () => {
               className={`p-3 rounded-2xl border text-left transition-all duration-300 ${
                 activeView === 'leave'
                   ? 'bg-gradient-to-br from-[#FF6B1A]/25 via-[#FF6B1A]/10 to-transparent border-[#FF6B1A]/70 shadow-[inset_0_1px_2px_rgba(255,255,255,0.35),0_8px_24px_rgba(255,107,26,0.25)]'
-                  : 'bg-white/[0.04] backdrop-blur-md border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] hover:border-white/25 hover:bg-white/[0.07]'
+                  : 'bg-black/[0.03] dark:bg-white/[0.04] backdrop-blur-md border-black/10 dark:border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] hover:border-black/20 dark:hover:border-white/25 hover:bg-black/[0.05] dark:hover:bg-white/[0.07]'
               }`}
             >
               <div className="flex items-center justify-between mb-1">
-                <QrCode className={`w-4 h-4 ${activeView === 'leave' ? 'text-[#FF6B1A]' : 'text-[#A1A1AA]'}`} />
-                <span className="text-[9px] font-mono px-2 py-0.5 rounded-full bg-[#FF8533]/15 text-[#FF8533] border border-[#FF8533]/30 shadow-inner">
+                <QrCode className={`w-4 h-4 ${activeView === 'leave' ? 'text-[#FF6B1A]' : 'text-[#71717A] dark:text-[#A1A1AA]'}`} />
+                <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#FF8533]/15 text-[#EA580C] dark:text-[#FF8533] border border-[#FF8533]/30 shadow-inner">
                   APPLY
                 </span>
               </div>
-              <div className="font-['Barlow_Condensed'] font-bold text-sm text-[#E8E6E3] tracking-wide leading-none mb-0.5">
+              <div className="font-['Barlow_Condensed'] font-bold text-sm text-[#09090B] dark:text-[#E8E6E3] tracking-wide leading-none mb-0.5">
                 HOSTEL LEAVE
               </div>
-              <div className="text-[10px] font-mono text-[#7A7774]">
+              <div className="text-[10px] font-mono text-[#71717A] dark:text-[#7A7774]">
                 Day / Night
               </div>
             </button>
@@ -360,19 +360,19 @@ export const LiveMockup: React.FC = () => {
               className={`p-3 rounded-2xl border text-left transition-all duration-300 ${
                 activeView === 'slip'
                   ? 'bg-gradient-to-br from-[#FF6B1A]/25 via-[#FF6B1A]/10 to-transparent border-[#FF6B1A]/70 shadow-[inset_0_1px_2px_rgba(255,255,255,0.35),0_8px_24px_rgba(255,107,26,0.25)]'
-                  : 'bg-white/[0.04] backdrop-blur-md border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] hover:border-white/25 hover:bg-white/[0.07]'
+                  : 'bg-black/[0.03] dark:bg-white/[0.04] backdrop-blur-md border-black/10 dark:border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] hover:border-black/20 dark:hover:border-white/25 hover:bg-black/[0.05] dark:hover:bg-white/[0.07]'
               }`}
             >
               <div className="flex items-center justify-between mb-1">
-                <ShieldCheck className={`w-4 h-4 ${activeView === 'slip' ? 'text-[#FF6B1A]' : 'text-emerald-400'}`} />
-                <span className="text-[9px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shadow-inner">
+                <ShieldCheck className={`w-4 h-4 ${activeView === 'slip' ? 'text-[#FF6B1A]' : 'text-emerald-600 dark:text-emerald-400'}`} />
+                <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 shadow-inner">
                   ✔ ACTIVE
                 </span>
               </div>
-              <div className="font-['Barlow_Condensed'] font-bold text-sm text-[#E8E6E3] tracking-wide leading-none mb-0.5">
+              <div className="font-['Barlow_Condensed'] font-bold text-sm text-[#09090B] dark:text-[#E8E6E3] tracking-wide leading-none mb-0.5">
                 GATE PASS
               </div>
-              <div className="text-[10px] font-mono text-emerald-400 font-bold">
+              <div className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 font-bold">
                 Turnstile Code
               </div>
             </button>
@@ -382,7 +382,7 @@ export const LiveMockup: React.FC = () => {
           {activeView === 'timetable' && (
             <div className="space-y-3">
               {/* Days Tab Strip */}
-              <div className="grid grid-cols-7 gap-1 bg-white/[0.03] backdrop-blur-md p-1.5 rounded-2xl border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]">
+              <div className="grid grid-cols-7 gap-1 bg-black/[0.03] dark:bg-white/[0.03] backdrop-blur-md p-1.5 rounded-2xl border border-black/10 dark:border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]">
                 {days.map((d) => (
                   <button
                     key={d.name}
@@ -390,7 +390,7 @@ export const LiveMockup: React.FC = () => {
                     className={`flex flex-col items-center py-1.5 rounded-xl transition-all duration-200 ${
                       selectedDay === d.name
                         ? 'bg-gradient-to-b from-[#FF6B1A] to-[#FF8533] text-[#0A0A0A] font-bold shadow-md shadow-[#FF6B1A]/30'
-                        : 'text-[#7A7774] hover:text-[#E8E6E3] hover:bg-white/[0.04]'
+                        : 'text-[#71717A] dark:text-[#7A7774] hover:text-[#09090B] dark:hover:text-[#E8E6E3] hover:bg-black/5 dark:hover:bg-white/[0.04]'
                     }`}
                   >
                     <span className="text-[11px] font-['Barlow_Condensed'] font-bold">{d.name}</span>
@@ -402,7 +402,7 @@ export const LiveMockup: React.FC = () => {
               {/* Class List / Content */}
               <div className="space-y-2 max-h-[350px] overflow-y-auto pr-0.5 scrollbar-thin">
                 {selectedDay === 'SUN' ? (
-                  <div className="h-[280px] flex flex-col items-center justify-center p-6 text-center space-y-3 rounded-2xl bg-white/[0.03] backdrop-blur-md border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]">
+                  <div className="h-[280px] flex flex-col items-center justify-center p-6 text-center space-y-3 rounded-2xl bg-black/[0.02] dark:bg-white/[0.03] backdrop-blur-md border border-black/10 dark:border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]">
                     <img
                       src="/assets/sunday_bitmoji.png"
                       alt="Sunday Relaxation Mascot"
@@ -412,17 +412,17 @@ export const LiveMockup: React.FC = () => {
                       }}
                     />
                     <div className="space-y-1">
-                      <h4 className="font-bold font-['Barlow_Condensed'] text-xl text-[#E8E6E3] tracking-wide">
+                      <h4 className="font-bold font-['Barlow_Condensed'] text-xl text-[#09090B] dark:text-[#E8E6E3] tracking-wide">
                         Enjoy your Sunday<span className="text-[#FF6B1A]">.</span>
                       </h4>
-                      <p className="text-xs font-mono text-[#7A7774]">
+                      <p className="text-xs font-mono text-[#71717A] dark:text-[#7A7774]">
                         Zero classes • Pure relaxation
                       </p>
                     </div>
                   </div>
                 ) : currentClasses.length === 0 ? (
-                  <div className="h-[240px] flex items-center justify-center text-center p-6 rounded-2xl bg-white/[0.03] backdrop-blur-md border border-white/10">
-                    <p className="font-mono text-xs text-[#7A7774]">No classes scheduled</p>
+                  <div className="h-[240px] flex items-center justify-center text-center p-6 rounded-2xl bg-black/[0.02] dark:bg-white/[0.03] backdrop-blur-md border border-black/10 dark:border-white/10">
+                    <p className="font-mono text-xs text-[#71717A] dark:text-[#7A7774]">No classes scheduled</p>
                   </div>
                 ) : (
                   currentClasses.map((c, i) => {
@@ -432,16 +432,16 @@ export const LiveMockup: React.FC = () => {
                     return (
                       <Card
                         key={i}
-                        className={`bg-white/[0.04] backdrop-blur-md ${styles.border} p-3 rounded-2xl border-l-4 ${
+                        className={`bg-black/[0.02] dark:bg-white/[0.04] backdrop-blur-md ${styles.border} p-3 rounded-2xl border-l-4 ${
                           styles.bar
                         } shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] hover:border-[#FF6B1A]/40 transition-colors`}
                       >
                         <div className="flex items-center justify-between mb-0.5">
-                          <span className="font-bold text-[#E8E6E3] font-['Barlow_Condensed'] text-base tracking-wide">
+                          <span className="font-bold text-[#09090B] dark:text-[#E8E6E3] font-['Barlow_Condensed'] text-base tracking-wide">
                             {c.code}
                           </span>
                           <div className="flex items-center gap-1.5">
-                            <span className="text-[9px] font-mono text-[#7A7774] border border-white/10 bg-white/[0.03] px-1.5 py-0.5 rounded-full">
+                            <span className="text-[9px] font-mono text-[#71717A] dark:text-[#7A7774] border border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.03] px-1.5 py-0.5 rounded-full">
                               {c.type}
                             </span>
                             <span className={`text-[9px] font-mono px-2 py-0.5 rounded-full border ${styles.pill}`}>
@@ -451,14 +451,14 @@ export const LiveMockup: React.FC = () => {
                         </div>
 
                         <div className="flex items-center gap-2 text-[11px] font-mono mb-0.5">
-                          <span className={isOnGoing ? 'text-emerald-400 font-bold' : 'text-[#7A7774]'}>
+                          <span className={isOnGoing ? 'text-emerald-600 dark:text-emerald-400 font-bold' : 'text-[#71717A] dark:text-[#7A7774]'}>
                             {c.time}
                           </span>
-                          <span className="text-[#3F3F46]">•</span>
-                          <span className="text-[#E8E6E3] font-bold">{c.room}</span>
+                          <span className="text-neutral-400 dark:text-[#3F3F46]">•</span>
+                          <span className="text-[#09090B] dark:text-[#E8E6E3] font-bold">{c.room}</span>
                         </div>
 
-                        <div className="text-[10px] font-mono text-[#71717A] truncate">
+                        <div className="text-[10px] font-mono text-[#71717A] dark:text-[#A1A1AA] truncate">
                           {c.faculty}
                         </div>
                       </Card>
@@ -472,32 +472,32 @@ export const LiveMockup: React.FC = () => {
           {/* MAIN VIEWPORT: EXAM RADAR */}
           {activeView === 'exams' && (
             <div className="space-y-2.5 max-h-[390px] overflow-y-auto pr-0.5">
-              <div className="flex items-center justify-between px-1 text-[11px] font-mono text-[#7A7774]">
+              <div className="flex items-center justify-between px-1 text-[11px] font-mono text-[#71717A] dark:text-[#7A7774]">
                 <span>OFFLINE DATESHEET</span>
-                <span className="text-[#818CF8]">3 EXAMS RECORDED</span>
+                <span className="text-[#6366F1] dark:text-[#818CF8] font-bold">3 EXAMS RECORDED</span>
               </div>
 
               {examData.map((e, idx) => (
                 <Card key={idx} className="liquid-glass-card p-3.5 rounded-2xl border-l-4 border-l-[#818CF8] hover:border-[#818CF8]/50 transition-colors">
                   <div className="flex items-center justify-between mb-1">
-                    <span className="font-bold text-[#E8E6E3] font-['Barlow_Condensed'] text-base tracking-wide">
+                    <span className="font-bold text-[#09090B] dark:text-[#E8E6E3] font-['Barlow_Condensed'] text-base tracking-wide">
                       {e.code}
                     </span>
-                    <span className="text-[9px] font-mono px-2 py-0.5 rounded-full bg-[#818CF8]/15 border border-[#818CF8]/40 text-[#818CF8] shadow-inner">
+                    <span className="text-[9px] font-mono px-2 py-0.5 rounded-full bg-[#818CF8]/15 border border-[#818CF8]/40 text-[#6366F1] dark:text-[#818CF8] shadow-inner font-semibold">
                       {e.daysLeft}
                     </span>
                   </div>
 
-                  <div className="text-xs text-[#A1A1AA] font-medium mb-1.5 truncate">
+                  <div className="text-xs text-[#52525B] dark:text-[#A1A1AA] font-medium mb-1.5 truncate">
                     {e.name}
                   </div>
 
-                  <div className="flex items-center justify-between pt-1 border-t border-white/[0.08] text-[10px] font-mono">
-                    <div className="flex items-center gap-1.5 text-[#FF8533]">
+                  <div className="flex items-center justify-between pt-1 border-t border-black/10 dark:border-white/[0.08] text-[10px] font-mono">
+                    <div className="flex items-center gap-1.5 text-[#EA580C] dark:text-[#FF8533]">
                       <Clock className="w-3 h-3" />
                       <span>{e.date} • {e.time.split(' - ')[0]}</span>
                     </div>
-                    <div className="text-emerald-400 font-bold">
+                    <div className="text-emerald-600 dark:text-emerald-400 font-bold">
                       {e.room} (Seat {e.seat})
                     </div>
                   </div>
@@ -511,16 +511,16 @@ export const LiveMockup: React.FC = () => {
             <div className="space-y-3 max-h-[390px] overflow-y-auto pr-0.5 text-xs">
               {/* Leave Type Toggle */}
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#7A7774] block mb-1">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#71717A] dark:text-[#7A7774] block mb-1">
                   Leave Type
                 </span>
-                <div className="grid grid-cols-2 gap-1.5 bg-white/[0.03] backdrop-blur-md p-1.5 rounded-2xl border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]">
+                <div className="grid grid-cols-2 gap-1.5 bg-black/[0.03] dark:bg-white/[0.03] backdrop-blur-md p-1.5 rounded-2xl border border-black/10 dark:border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]">
                   <button
                     onClick={() => setSelectedLeaveType('day')}
                     className={`py-1.5 rounded-xl text-xs font-mono font-bold transition-all duration-200 ${
                       selectedLeaveType === 'day'
                         ? 'bg-gradient-to-r from-[#FF6B1A] to-[#FF8533] text-[#0A0A0A] shadow-md shadow-[#FF6B1A]/30'
-                        : 'text-[#7A7774] hover:text-[#E8E6E3]'
+                        : 'text-[#71717A] dark:text-[#7A7774] hover:text-[#09090B] dark:hover:text-[#E8E6E3]'
                     }`}
                   >
                     Day Leave (Standard)
@@ -530,7 +530,7 @@ export const LiveMockup: React.FC = () => {
                     className={`py-1.5 rounded-xl text-xs font-mono font-bold transition-all duration-200 ${
                       selectedLeaveType === 'night'
                         ? 'bg-gradient-to-r from-[#FF6B1A] to-[#FF8533] text-[#0A0A0A] shadow-md shadow-[#FF6B1A]/30'
-                        : 'text-[#7A7774] hover:text-[#E8E6E3]'
+                        : 'text-[#71717A] dark:text-[#7A7774] hover:text-[#09090B] dark:hover:text-[#E8E6E3]'
                     }`}
                   >
                     Night Leave
@@ -540,7 +540,7 @@ export const LiveMockup: React.FC = () => {
 
               {/* Visit Place Selector */}
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#7A7774] block mb-1">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#71717A] dark:text-[#7A7774] block mb-1">
                   Visit Place
                 </span>
                 <div className="grid grid-cols-3 gap-1.5">
@@ -550,8 +550,8 @@ export const LiveMockup: React.FC = () => {
                       onClick={() => setSelectedPlace(p)}
                       className={`py-1.5 px-2 rounded-xl text-[10px] font-mono truncate border transition-all duration-200 ${
                         selectedPlace === p
-                          ? 'bg-[#FF6B1A]/20 border-[#FF6B1A] text-[#FF6B1A] font-bold shadow-inner'
-                          : 'bg-white/[0.03] border-white/10 text-[#7A7774] hover:text-[#E8E6E3]'
+                          ? 'bg-[#FF6B1A]/20 border-[#FF6B1A] text-[#EA580C] dark:text-[#FF6B1A] font-bold shadow-inner'
+                          : 'bg-black/[0.02] dark:bg-white/[0.03] border-black/10 dark:border-white/10 text-[#71717A] dark:text-[#7A7774] hover:text-[#09090B] dark:hover:text-[#E8E6E3]'
                       }`}
                     >
                       {p}
@@ -561,14 +561,14 @@ export const LiveMockup: React.FC = () => {
               </div>
 
               {/* Curfew Alert Banner */}
-              <div className="p-2.5 rounded-2xl bg-[#FF6B1A]/10 border border-[#FF6B1A]/25 backdrop-blur-md flex items-center gap-2 text-[10px] font-mono text-[#FF8533] shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]">
+              <div className="p-2.5 rounded-2xl bg-[#FF6B1A]/10 border border-[#FF6B1A]/25 backdrop-blur-md flex items-center gap-2 text-[10px] font-mono text-[#EA580C] dark:text-[#FF8533] shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]">
                 <Clock className="w-3.5 h-3.5 shrink-0" />
                 <span>Overnight Stay • Return before 8:00 PM curfew</span>
               </div>
 
               {/* Reason Selector */}
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#7A7774] block mb-1">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#71717A] dark:text-[#7A7774] block mb-1">
                   Reason Quick Chips
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -578,8 +578,8 @@ export const LiveMockup: React.FC = () => {
                       onClick={() => setSelectedReason(r)}
                       className={`py-1 px-2.5 rounded-xl text-[10px] font-mono border transition-all duration-200 ${
                         selectedReason === r
-                          ? 'bg-white text-[#0A0A0A] font-bold border-white shadow-md'
-                          : 'bg-white/[0.03] border-white/10 text-[#7A7774] hover:text-[#E8E6E3]'
+                          ? 'bg-[#09090B] text-white dark:bg-white dark:text-[#0A0A0A] font-bold border-transparent shadow-md'
+                          : 'bg-black/[0.02] dark:bg-white/[0.03] border-black/10 dark:border-white/10 text-[#71717A] dark:text-[#7A7774] hover:text-[#09090B] dark:hover:text-[#E8E6E3]'
                       }`}
                     >
                       {r}
@@ -602,59 +602,59 @@ export const LiveMockup: React.FC = () => {
           {/* MAIN VIEWPORT: GATE PASS SLIP WITH TURNSTILE BARCODE */}
           {activeView === 'slip' && (
             <div className="space-y-3 max-h-[390px] overflow-y-auto pr-0.5">
-              <Card className="liquid-glass-card p-4 rounded-3xl border border-white/15 shadow-[inset_0_1px_2px_rgba(255,255,255,0.2),0_16px_40px_rgba(0,0,0,0.6)] relative overflow-hidden">
+              <Card className="liquid-glass-card p-4 rounded-3xl border border-black/10 dark:border-white/15 shadow-[inset_0_1px_2px_rgba(255,255,255,0.2),0_16px_40px_rgba(0,0,0,0.08)] dark:shadow-[inset_0_1px_2px_rgba(255,255,255,0.2),0_16px_40px_rgba(0,0,0,0.6)] relative overflow-hidden">
                 {/* Status Bar */}
-                <div className="flex items-center justify-between pb-2 mb-2.5 border-b border-white/[0.08]">
+                <div className="flex items-center justify-between pb-2 mb-2.5 border-b border-black/10 dark:border-white/[0.08]">
                   <div>
-                    <span className="text-[9px] font-mono text-[#7A7774] block uppercase">
+                    <span className="text-[9px] font-mono text-[#71717A] dark:text-[#7A7774] block uppercase">
                       LPU HOSTEL PASS
                     </span>
-                    <span className="font-bold text-[#E8E6E3] font-['Barlow_Condensed'] text-sm tracking-wide">
+                    <span className="font-bold text-[#09090B] dark:text-[#E8E6E3] font-['Barlow_Condensed'] text-sm tracking-wide">
                       BH-4 • ROOM P103
                     </span>
                   </div>
-                  <Badge className="bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 text-[10px] font-mono flex items-center gap-1 shadow-inner">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/40 text-[10px] font-mono flex items-center gap-1 shadow-inner">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
                     ✔ ACTIVATED
                   </Badge>
                 </div>
 
                 {/* Student Info & Timing */}
                 <div className="space-y-1.5 text-[11px] font-mono mb-3">
-                  <div className="flex items-center justify-between text-[#7A7774]">
+                  <div className="flex items-center justify-between text-[#71717A] dark:text-[#7A7774]">
                     <span>REG NO</span>
-                    <span className="text-[#E8E6E3] font-bold">1240XXXX</span>
+                    <span className="text-[#09090B] dark:text-[#E8E6E3] font-bold">1240XXXX</span>
                   </div>
-                  <div className="flex items-center justify-between text-[#7A7774]">
+                  <div className="flex items-center justify-between text-[#71717A] dark:text-[#7A7774]">
                     <span>LEAVE TYPE</span>
-                    <span className="text-[#FF8533]">Night Leave (Outstation)</span>
+                    <span className="text-[#EA580C] dark:text-[#FF8533]">Night Leave (Outstation)</span>
                   </div>
-                  <div className="flex items-center justify-between text-[#7A7774]">
+                  <div className="flex items-center justify-between text-[#71717A] dark:text-[#7A7774]">
                     <span>VISIT TO</span>
-                    <span className="text-[#E8E6E3]">Phagwara • Personal work</span>
+                    <span className="text-[#09090B] dark:text-[#E8E6E3]">Phagwara • Personal work</span>
                   </div>
-                  <div className="flex items-center justify-between text-[#7A7774]">
+                  <div className="flex items-center justify-between text-[#71717A] dark:text-[#7A7774]">
                     <span>OUT TIME</span>
-                    <span className="text-emerald-400">15-Nov 04:30 PM</span>
+                    <span className="text-emerald-600 dark:text-emerald-400 font-semibold">15-Nov 04:30 PM</span>
                   </div>
-                  <div className="flex items-center justify-between text-[#7A7774]">
+                  <div className="flex items-center justify-between text-[#71717A] dark:text-[#7A7774]">
                     <span>IN TIME</span>
-                    <span className="text-[#FF6B1A]">16-Nov 08:00 PM</span>
+                    <span className="text-[#EA580C] dark:text-[#FF6B1A] font-semibold">16-Nov 08:00 PM</span>
                   </div>
                 </div>
 
                 {/* Anti-Screenshot Ticking Clock */}
-                <div className="p-2.5 rounded-2xl bg-black/60 border border-white/10 text-center mb-3 shadow-inner">
-                  <span className="text-[9px] font-mono text-[#7A7774] block uppercase tracking-widest">
+                <div className="p-2.5 rounded-2xl bg-black/5 dark:bg-black/60 border border-black/10 dark:border-white/10 text-center mb-3 shadow-inner">
+                  <span className="text-[9px] font-mono text-[#71717A] dark:text-[#7A7774] block uppercase tracking-widest">
                     LIVE GATE SECURITY CLOCK
                   </span>
-                  <span className="font-mono font-bold text-lg text-emerald-400 tracking-wider">
+                  <span className="font-mono font-bold text-lg text-emerald-600 dark:text-emerald-400 tracking-wider">
                     {currentTime}
                   </span>
                 </div>
 
                 {/* Laser Turnstile Code 128 Barcode Simulation */}
-                <div className="bg-[#FFFFFF] p-2.5 rounded-2xl text-center relative overflow-hidden group shadow-lg">
+                <div className="bg-[#FFFFFF] p-2.5 rounded-2xl text-center relative overflow-hidden group shadow-lg border border-black/10 dark:border-transparent">
                   <div className="h-12 w-full flex items-center justify-between px-1">
                     {/* Barcode lines */}
                     {[3,1,4,2,1,3,2,4,1,2,3,1,4,2,3,1,2,4,1,3,2,1,4,2,3,1,3,2,4,1,2,3,4,1,2,3,1,4,2,3,1,2,4].map((w, idx) => (
@@ -677,21 +677,21 @@ export const LiveMockup: React.FC = () => {
 
           {/* PARENT OTP REQUIRED DIALOG POPUP MODAL (When clicking Apply) */}
           {showOtpDialog && (
-            <div className="absolute inset-0 bg-[#0A0A0A]/85 backdrop-blur-2xl z-40 p-5 flex flex-col justify-center items-center text-center animate-in fade-in duration-200">
+            <div className="absolute inset-0 bg-white/95 dark:bg-[#0A0A0A]/85 backdrop-blur-2xl z-40 p-5 flex flex-col justify-center items-center text-center animate-in fade-in duration-200">
               <div className="w-14 h-14 rounded-3xl bg-gradient-to-br from-[#FF6B1A]/25 to-[#FF6B1A]/5 border border-[#FF6B1A]/40 flex items-center justify-center text-[#FF6B1A] mb-3 shadow-[inset_0_1px_1px_rgba(255,255,255,0.25),0_8px_20px_rgba(255,107,26,0.2)]">
                 <Lock className="w-6 h-6" />
               </div>
 
-              <h4 className="font-['Barlow_Condensed'] font-bold text-xl text-[#E8E6E3] tracking-wide mb-1">
+              <h4 className="font-['Barlow_Condensed'] font-bold text-xl text-[#09090B] dark:text-[#E8E6E3] tracking-wide mb-1">
                 PARENT OTP REQUIRED
               </h4>
 
-              <Badge className="bg-[#FF6B1A]/20 text-[#FF6B1A] border-[#FF6B1A]/40 text-[9px] font-mono mb-3">
+              <Badge className="bg-[#FF6B1A]/20 text-[#EA580C] dark:text-[#FF6B1A] border-[#FF6B1A]/40 text-[9px] font-mono mb-3 font-semibold">
                 FEATURE COMING SOON
               </Badge>
 
-              <p className="text-[11px] text-[#A1A1AA] leading-relaxed mb-3 px-2">
-                UMS requires Parent/Guardian OTP verification to approve leave applications for your hostel account (sent to <code className="text-[#E8E6E3] font-mono">xxxxxx7900</code>).
+              <p className="text-[11px] text-[#52525B] dark:text-[#A1A1AA] leading-relaxed mb-3 px-2">
+                UMS requires Parent/Guardian OTP verification to approve leave applications for your hostel account (sent to <code className="text-[#09090B] dark:text-[#E8E6E3] font-mono">xxxxxx7900</code>).
               </p>
 
               <p className="text-[10px] text-[#71717A] leading-relaxed mb-4 px-2">
@@ -711,7 +711,7 @@ export const LiveMockup: React.FC = () => {
 
                 <button
                   onClick={() => setShowOtpDialog(false)}
-                  className="w-full py-2 text-xs font-mono text-[#7A7774] hover:text-[#E8E6E3] transition-colors"
+                  className="w-full py-2 text-xs font-mono text-[#71717A] dark:text-[#7A7774] hover:text-[#09090B] dark:hover:text-[#E8E6E3] transition-colors"
                 >
                   DISMISS
                 </button>
@@ -720,7 +720,7 @@ export const LiveMockup: React.FC = () => {
           )}
 
           {/* Bottom Bar indicator */}
-          <div className="w-32 h-1 bg-[#252525] rounded-full mx-auto mt-4" />
+          <div className="w-32 h-1 bg-[#D4D4D8] dark:bg-[#252525] rounded-full mx-auto mt-4" />
         </div>
       </div>
     </section>
