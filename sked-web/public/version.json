@@ -1,13 +1,13 @@
 {
-  "versionCode": 39,
-  "versionName": "1.7.3",
+  "versionCode": 40,
+  "versionName": "1.7.4",
   "minSupportedVersion": 1,
-  "releaseNotes": "• Simplified Developer Dialog (cleaned up appearance controls)\n• Automatic 1:1 live sync between widget and app theme\n• Animated Sky Theme Toggle on Dashboard",
+  "releaseNotes": "• Fixed infinite login loop during exam datesheet & seating plan sync\n• Unified WebView User-Agent and session cookie handling for live UMS sessions\n• Added last-checked timestamp on Exam Radar empty state",
   "apkUrl": "https://sked-gold.vercel.app/downloads/sked-android.apk",
   "ipaUrl": "https://sked-gold.vercel.app/downloads/sked-ios.ipa",
   "directDownloadUrl": "/downloads/sked-android.apk",
   "directIpaDownloadUrl": "/downloads/sked-ios.ipa",
   "fileSize": "14.3 MB",
   "ipaFileSize": "7.6 MB",
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-11-30"
 }

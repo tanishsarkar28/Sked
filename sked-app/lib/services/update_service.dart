@@ -25,8 +25,8 @@ class AppUpdateInfo {
 }
 
 class UpdateService {
-  static const int currentVersionCode = 39;
-  static const String currentVersionName = '1.7.3';
+  static const int currentVersionCode = 40;
+  static const String currentVersionName = '1.7.4';
   static const String keyLastNotifiedUpdate = 'last_notified_update_code';
 
   static Future<bool> shouldNotifyUpdate(int remoteCode) async {
