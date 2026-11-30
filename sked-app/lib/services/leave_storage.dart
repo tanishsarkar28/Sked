@@ -163,4 +163,21 @@ class LeaveStorage {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(keyIsOtpRequired, required);
   }
+
+  static Future<void> clearAll() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(keyBalanceJson);
+    await prefs.remove(keyRecordsJson);
+    await prefs.remove(keyProfileJson);
+    await prefs.remove(keyGatePassJson);
+    await prefs.remove(keyLastStayAddr);
+    await prefs.remove(keyLastReason);
+    await prefs.remove(keyLastRelativeMobile);
+    await prefs.remove(keyIsOtpRequired);
+    for (final k in prefs.getKeys().toList()) {
+      if (k.startsWith('cached_student_photo_base64')) {
+        await prefs.remove(k);
+      }
+    }
+  }
 }

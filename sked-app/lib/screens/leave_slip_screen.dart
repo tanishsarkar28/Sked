@@ -88,7 +88,9 @@ class _LeaveSlipScreenState extends State<LeaveSlipScreen> {
     final pass = await LeaveStorage.loadGatePass();
     final prof = await LeaveStorage.loadProfile();
     final recs = await LeaveStorage.loadRecords();
-    final photo = await LeaveSubmitEngine.getCachedPhotoBytes();
+    final photo = await LeaveSubmitEngine.getCachedPhotoBytes(
+      regNo: pass.regNo.isNotEmpty ? pass.regNo : prof.uid,
+    );
 
     if (mounted) {
       setState(() {
@@ -107,7 +109,12 @@ class _LeaveSlipScreenState extends State<LeaveSlipScreen> {
     try {
       final pass = await LeaveSubmitEngine.fetchGatePass();
       final syncRes = await LeaveSubmitEngine.fetchLatestData();
-      final photo = await LeaveSubmitEngine.getCachedPhotoBytes();
+      final regNo = (pass != null && pass.regNo.isNotEmpty)
+          ? pass.regNo
+          : (syncRes is LeaveSyncSuccess && syncRes.data.profile.uid.isNotEmpty
+              ? syncRes.data.profile.uid
+              : _profile.uid);
+      final photo = await LeaveSubmitEngine.getCachedPhotoBytes(regNo: regNo);
 
       if (!mounted) return;
 

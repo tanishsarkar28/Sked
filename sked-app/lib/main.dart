@@ -4,6 +4,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'screens/login_screen.dart';
 import 'screens/dashboard_screen.dart';
+import 'services/exam_parser.dart';
+import 'services/leave_storage.dart';
 import 'widgets/ums_auth_bridge_sheet.dart';
 import 'theme/app_theme.dart';
 
@@ -98,6 +100,11 @@ class _SkedAuthGateState extends State<SkedAuthGate> {
         },
         onSuccess: (syncedUserId) async {
           final prefs = await SharedPreferences.getInstance();
+          if (_currentUserId.isNotEmpty &&
+              _currentUserId.toLowerCase() != syncedUserId.toLowerCase()) {
+            await ExamParser.clearExams();
+            await LeaveStorage.clearAll();
+          }
           await prefs.setString('sked_user_id', syncedUserId);
           await prefs.setString('saved_ums_pwd', _pendingPassword);
           if (mounted) {

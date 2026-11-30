@@ -157,7 +157,7 @@ class LeaveSubmitEngine {
         } else if (pass.hasActivePass) {
           await LeaveStorage.saveGatePass(pass);
           final photoUrl = pass.photoUrl.isNotEmpty ? pass.photoUrl : studentPhotoUrl;
-          await downloadPhoto(photoUrl, cookies);
+          await downloadPhoto(photoUrl, cookies, regNo: pass.regNo);
         }
         return pass;
       }
@@ -167,8 +167,19 @@ class LeaveSubmitEngine {
     return null;
   }
 
-  /// Downloads student photo and saves it in app cache directory
-  static Future<void> downloadPhoto(String photoUrl, String cookies) async {
+  static String _photoCacheKey(String regNo) {
+    final clean = regNo.trim();
+    return clean.isNotEmpty
+        ? 'cached_student_photo_base64_$clean'
+        : 'cached_student_photo_base64';
+  }
+
+  /// Downloads student photo and saves it per-account in SharedPreferences
+  static Future<void> downloadPhoto(
+    String photoUrl,
+    String cookies, {
+    String regNo = '',
+  }) async {
     if (photoUrl.isEmpty) return;
     try {
       final response = await http.get(
@@ -183,18 +194,18 @@ class LeaveSubmitEngine {
       if (response.statusCode == 200 && response.bodyBytes.length > 200) {
         final prefs = await SharedPreferences.getInstance();
         final base64Image = base64Encode(response.bodyBytes);
-        await prefs.setString('cached_student_photo_base64', base64Image);
+        await prefs.setString(_photoCacheKey(regNo), base64Image);
       }
     } catch (e) {
       debugPrint('downloadPhoto error: $e');
     }
   }
 
-  /// Loads cached student photo bytes if available
-  static Future<Uint8List?> getCachedPhotoBytes() async {
+  /// Loads cached student photo bytes for [regNo] if available
+  static Future<Uint8List?> getCachedPhotoBytes({String regNo = ''}) async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final base64Image = prefs.getString('cached_student_photo_base64');
+      final base64Image = prefs.getString(_photoCacheKey(regNo));
       if (base64Image != null && base64Image.isNotEmpty) {
         return base64Decode(base64Image);
       }

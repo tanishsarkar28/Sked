@@ -92,6 +92,14 @@ class _LeaveScreenState extends State<LeaveScreen> {
     _refreshLeaveData(isUserInitiated: false);
   }
 
+  @override
+  void dispose() {
+    _stayAddressCtrl.dispose();
+    _relativeMobileCtrl.dispose();
+    _reasonCtrl.dispose();
+    super.dispose();
+  }
+
   void _initDateTimeDefaults() {
     final now = DateTime.now();
     DateTime start;
@@ -432,22 +440,12 @@ class _LeaveScreenState extends State<LeaveScreen> {
       relativeMobile: mob,
     );
 
-    // If Parent OTP is required on this account, trigger the exact OTP notice dialog
-    if (_isOtpUser) {
-      setState(() {
-        _parentOtpPhoneTarget = mob.length >= 4 ? 'xxxxxxx${mob.substring(mob.length - 4)}' : '';
-        _showParentOtpDialog = true;
-      });
-      return;
-    }
-
-    // Direct submission: Trigger Parent OTP Notice dialog or WebView submit
+    // Direct in-app OTP submission is not yet supported on iOS; prompt to use UMS portal
+    // without fabricating parent phone number from relative mobile or mutating _isOtpUser.
     setState(() {
-      _parentOtpPhoneTarget = mob.length >= 4 ? 'xxxxxxx${mob.substring(mob.length - 4)}' : '';
+      _parentOtpPhoneTarget = '';
       _showParentOtpDialog = true;
-      _isOtpUser = true;
     });
-    LeaveStorage.setOtpRequired(true);
   }
 
   Future<void> _openUmsPortal() async {

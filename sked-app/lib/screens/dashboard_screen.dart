@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 import '../models/class_entry.dart';
 import '../models/exam_item.dart';
 import '../models/leave_models.dart';
@@ -427,7 +428,7 @@ class _DashboardScreenState extends State<DashboardScreen>
           ],
         ),
       ),
-    );
+    ).then((_) => pwdCtrl.dispose());
   }
 
   void _showShareSheet(BuildContext context) {
@@ -616,6 +617,10 @@ class _DashboardScreenState extends State<DashboardScreen>
               final prefs = await SharedPreferences.getInstance();
               await prefs.clear();
               await ExamParser.clearExams();
+              await LeaveStorage.clearAll();
+              try {
+                await WebViewCookieManager().clearCookies();
+              } catch (_) {}
               widget.onLogout();
             },
             child: const Text('Log Out'),
