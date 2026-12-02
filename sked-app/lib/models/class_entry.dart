@@ -19,6 +19,7 @@ class ClassEntry {
   final String section;
   final String group;
   final String description;
+  final int makeupWeekEndMillis;
 
   const ClassEntry({
     required this.day,
@@ -32,6 +33,7 @@ class ClassEntry {
     required this.section,
     required this.group,
     required this.description,
+    this.makeupWeekEndMillis = 0,
   });
 
   factory ClassEntry.fromJson(Map<String, dynamic> json) {
@@ -47,6 +49,7 @@ class ClassEntry {
       section: json['section'] as String? ?? '',
       group: json['group'] as String? ?? '',
       description: json['description'] as String? ?? '',
+      makeupWeekEndMillis: (json['makeupWeekEndMillis'] as num?)?.toInt() ?? 0,
     );
   }
 
@@ -63,6 +66,7 @@ class ClassEntry {
       'section': section,
       'group': group,
       'description': description,
+      if (makeupWeekEndMillis > 0) 'makeupWeekEndMillis': makeupWeekEndMillis,
     };
   }
 
@@ -111,6 +115,12 @@ class ClassEntry {
         d.contains('compensatory') ||
         d.contains('substitute') ||
         d.contains('make up');
+  }
+
+  bool isMakeupExpired([int? nowMillis]) {
+    if (!isMakeup || makeupWeekEndMillis <= 0) return false;
+    final now = nowMillis ?? DateTime.now().millisecondsSinceEpoch;
+    return now > makeupWeekEndMillis;
   }
 
   /// Unique key for timetable diffing and notification deduplication.

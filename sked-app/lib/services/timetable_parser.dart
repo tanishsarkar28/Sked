@@ -58,6 +58,54 @@ class TimetableParser {
     return typeLabels[code] ?? code;
   }
 
+  static final RegExp _dateInDescRegex = RegExp(
+    r'(\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]\d{2,4}|\d{1,2}[-\s][A-Za-z]{3}[-\s]\d{2,4})',
+  );
+
+  static const Map<String, int> _monthMap = {
+    'jan': 1, 'feb': 2, 'mar': 3, 'apr': 4, 'may': 5, 'jun': 6,
+    'jul': 7, 'aug': 8, 'sep': 9, 'oct': 10, 'nov': 11, 'dec': 12,
+  };
+
+  /// Computes Sunday 23:59:59.999 of the week containing the makeup date
+  /// (parsed from [description] if present, otherwise [fallbackNow]).
+  static int computeMakeupWeekEndMillis(String description, {DateTime? fallbackNow}) {
+    DateTime anchor = fallbackNow ?? DateTime.now();
+    final match = _dateInDescRegex.firstMatch(description);
+    if (match != null) {
+      final raw = match.group(1)!.trim();
+      final iso = DateTime.tryParse(raw);
+      if (iso != null) {
+        anchor = iso;
+      } else {
+        final numMatch = RegExp(r'^(\d{1,2})[-/](\d{1,2})[-/](\d{2,4})$').firstMatch(raw);
+        if (numMatch != null) {
+          final d = int.parse(numMatch.group(1)!);
+          final m = int.parse(numMatch.group(2)!);
+          var y = int.parse(numMatch.group(3)!);
+          if (y < 100) y += 2000;
+          if (m >= 1 && m <= 12 && d >= 1 && d <= 31) {
+            anchor = DateTime(y, m, d);
+          }
+        } else {
+          final monMatch = RegExp(r'^(\d{1,2})[-\s]([A-Za-z]{3})[-\s](\d{2,4})$').firstMatch(raw);
+          if (monMatch != null) {
+            final d = int.parse(monMatch.group(1)!);
+            final m = _monthMap[monMatch.group(2)!.toLowerCase()];
+            var y = int.parse(monMatch.group(3)!);
+            if (y < 100) y += 2000;
+            if (m != null && d >= 1 && d <= 31) {
+              anchor = DateTime(y, m, d);
+            }
+          }
+        }
+      }
+    }
+    final daysUntilSunday = DateTime.sunday - anchor.weekday;
+    final sunday = DateTime(anchor.year, anchor.month, anchor.day + daysUntilSunday, 23, 59, 59, 999);
+    return sunday.millisecondsSinceEpoch;
+  }
+
   static String todayName() {
     final dt = DateTime.now();
     // DateTime weekday: 1 = Monday, ..., 7 = Sunday
@@ -89,20 +137,36 @@ class TimetableParser {
 
       final (start, end) = parseTimeRange(timeRange);
 
+      final baseEntry = ClassEntry(
+        day: day.trim(),
+        timeRange: timeRange.trim(),
+        start: start,
+        end: end,
+        room: room.trim(),
+        courseCode: courseCode.trim(),
+        type: parseType(typeCode.trim()),
+        teacher: parseTeacher(description),
+        section: parseSection(description),
+        group: parseGroup(description),
+        description: description.trim(),
+      );
       entries.add(
-        ClassEntry(
-          day: day.trim(),
-          timeRange: timeRange.trim(),
-          start: start,
-          end: end,
-          room: room.trim(),
-          courseCode: courseCode.trim(),
-          type: parseType(typeCode.trim()),
-          teacher: parseTeacher(description),
-          section: parseSection(description),
-          group: parseGroup(description),
-          description: description.trim(),
-        ),
+        baseEntry.isMakeup
+            ? ClassEntry(
+                day: baseEntry.day,
+                timeRange: baseEntry.timeRange,
+                start: baseEntry.start,
+                end: baseEntry.end,
+                room: baseEntry.room,
+                courseCode: baseEntry.courseCode,
+                type: baseEntry.type,
+                teacher: baseEntry.teacher,
+                section: baseEntry.section,
+                group: baseEntry.group,
+                description: baseEntry.description,
+                makeupWeekEndMillis: computeMakeupWeekEndMillis(description),
+              )
+            : baseEntry,
       );
     }
 
@@ -140,7 +204,10 @@ class TimetableParser {
 
   /// Filter entries for a specific day (case-insensitive), sorted by start time.
   static List<ClassEntry> filterByDay(List<ClassEntry> entries, String dayName) {
-    final filtered = entries.where((e) => e.day.toLowerCase() == dayName.toLowerCase()).toList();
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final filtered = entries
+        .where((e) => e.day.toLowerCase() == dayName.toLowerCase() && !e.isMakeupExpired(now))
+        .toList();
     // BUG-05 FIX: sort by numeric startMinutes, not string ("9:20" > "10:20" lexicographically)
     filtered.sort((a, b) => a.startMinutes.compareTo(b.startMinutes));
     return filtered;
@@ -148,8 +215,10 @@ class TimetableParser {
 
   /// Group all entries by day name. Each day's list is sorted by start time.
   static Map<String, List<ClassEntry>> groupByDay(List<ClassEntry> entries) {
+    final now = DateTime.now().millisecondsSinceEpoch;
     final map = <String, List<ClassEntry>>{};
     for (final e in entries) {
+      if (e.isMakeupExpired(now)) continue;
       map.putIfAbsent(e.day, () => []).add(e);
     }
     for (final day in map.keys) {
@@ -179,7 +248,11 @@ class TimetableParser {
 
     try {
       final decoded = jsonDecode(raw) as List<dynamic>;
-      return decoded.map((e) => ClassEntry.fromJson(e as Map<String, dynamic>)).toList();
+      final now = DateTime.now().millisecondsSinceEpoch;
+      return decoded
+          .map((e) => ClassEntry.fromJson(e as Map<String, dynamic>))
+          .where((e) => !e.isMakeupExpired(now))
+          .toList();
     } catch (_) {
       return [];
     }
@@ -192,7 +265,11 @@ class TimetableParser {
 
     try {
       final decoded = jsonDecode(raw) as List<dynamic>;
-      return decoded.map((e) => ClassEntry.fromJson(e as Map<String, dynamic>)).toList();
+      final now = DateTime.now().millisecondsSinceEpoch;
+      return decoded
+          .map((e) => ClassEntry.fromJson(e as Map<String, dynamic>))
+          .where((e) => !e.isMakeupExpired(now))
+          .toList();
     } catch (_) {
       return [];
     }
