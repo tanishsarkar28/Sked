@@ -297,6 +297,7 @@ class _LeaveSlipScreenState extends State<LeaveSlipScreen> {
           ],
         ),
         actions: [
+          if (hasValidSlip || _selectedMode == 1)
           // FETCH SLIP BUTTON
           InkWell(
             onTap: _isFetchingSlip ? null : _fetchGatePassData,
