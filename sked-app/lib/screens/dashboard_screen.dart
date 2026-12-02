@@ -260,6 +260,7 @@ class _DashboardScreenState extends State<DashboardScreen>
           isSunday: _todayName == 'Sunday',
           todayExam: todayExam,
           tomorrowExam: tomorrowExam,
+          allExams: realExams,
         );
       }
     } catch (e) {

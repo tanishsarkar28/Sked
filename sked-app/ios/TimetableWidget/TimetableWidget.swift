@@ -53,16 +53,98 @@ struct ClassItem: Codable, Identifiable {
     }
 }
 
-struct ExamData: Codable {
+struct ExamData: Codable, Identifiable {
+    var id: String { "\(dateStr ?? "")_\(courseCode)_\(timeSlot)" }
     let courseCode: String
     let courseTitle: String
+    let dateStr: String?
     let timeSlot: String
     let session: String
     let examType: String
     let room: String
     let seatNo: String
     let reportingTime: String
-    let isToday: Bool
+    let isToday: Bool?
+
+    var parsedDate: Date? {
+        guard let raw = dateStr?.trimmingCharacters(in: .whitespacesAndNewlines), !raw.isEmpty else {
+            return nil
+        }
+        let formats = [
+            "yyyy-MM-dd", "dd-MM-yyyy", "dd/MM/yyyy",
+            "dd-MMM-yyyy", "d-MMM-yyyy", "dd MMM yyyy",
+            "d MMM yyyy", "MMM dd, yyyy", "MMM d, yyyy",
+            "dd-MMM-yy", "d-MMM-yy"
+        ]
+        let fmt = DateFormatter()
+        fmt.locale = Locale(identifier: "en_US_POSIX")
+        for f in formats {
+            fmt.dateFormat = f
+            if let d = fmt.date(from: raw) {
+                return d
+            }
+        }
+        return nil
+    }
+
+    var endDate: Date? {
+        guard let baseDate = parsedDate else { return nil }
+        let cal = Calendar.current
+        var comps = cal.dateComponents([.year, .month, .day], from: baseDate)
+        let separators = CharacterSet(charactersIn: "–-")
+        let parts = timeSlot.components(separatedBy: separators)
+        let endPart = (parts.count >= 2 ? parts.last : timeSlot)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        if let hm = ExamData.parseHourMinute(endPart) {
+            comps.hour = hm.0
+            comps.minute = hm.1
+            comps.second = 0
+        } else {
+            comps.hour = 23
+            comps.minute = 59
+            comps.second = 59
+        }
+        return cal.date(from: comps)
+    }
+
+    var shortDateLabel: String {
+        guard let d = parsedDate else { return dateStr ?? "" }
+        let fmt = DateFormatter()
+        fmt.locale = Locale(identifier: "en_US")
+        fmt.dateFormat = "d MMM"
+        return fmt.string(from: d)
+    }
+
+    func statusTag(relativeTo now: Date) -> String {
+        guard let d = parsedDate else {
+            return (isToday ?? false) ? "EXAM TODAY." : "EXAM TOMORROW."
+        }
+        let cal = Calendar.current
+        let todayStart = cal.startOfDay(for: now)
+        let examStart = cal.startOfDay(for: d)
+        let days = cal.dateComponents([.day], from: todayStart, to: examStart).day ?? 99
+        if days <= 0 { return "EXAM TODAY." }
+        if days == 1 { return "EXAM TOMORROW." }
+        return "IN \(days) DAYS"
+    }
+
+    private static func parseHourMinute(_ raw: String) -> (Int, Int)? {
+        let clean = raw.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+        if clean.isEmpty { return nil }
+        let isPm = clean.contains("PM")
+        let isAm = clean.contains("AM")
+        let numOnly = clean.replacingOccurrences(of: "AM", with: "")
+            .replacingOccurrences(of: "PM", with: "")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        let parts = numOnly.split(separator: ":")
+        guard parts.count >= 2,
+              var h = Int(parts[0].trimmingCharacters(in: .whitespaces)),
+              let m = Int(parts[1].trimmingCharacters(in: .whitespaces).prefix(2)) else {
+            return nil
+        }
+        if isPm && h < 12 { h += 12 }
+        if isAm && h == 12 { h = 0 }
+        return (h, m)
+    }
 }
 
 // ── Timeline Entry ────────────────────────────────────────────────────────────
@@ -71,6 +153,36 @@ struct TimetableEntry: TimelineEntry {
     let classes: [ClassItem]
     let isSunday: Bool
     let exam: ExamData?
+    let allExams: [ExamData]
+
+    static var examModeStart: Date {
+        var comps = DateComponents()
+        comps.year = 2026
+        comps.month = 12
+        comps.day = 12
+        comps.hour = 17
+        comps.minute = 0
+        comps.second = 0
+        return Calendar.current.date(from: comps) ?? Date.distantFuture
+    }
+
+    var remainingExams: [ExamData] {
+        allExams
+            .compactMap { ex -> (ExamData, Date)? in
+                guard let end = ex.endDate, end > date else { return nil }
+                return (ex, end)
+            }
+            .sorted { $0.1 < $1.1 }
+            .map { $0.0 }
+    }
+
+    var isExamMode: Bool {
+        guard !allExams.isEmpty,
+              let lastEnd = allExams.compactMap({ $0.endDate }).max() else {
+            return false
+        }
+        return date >= TimetableEntry.examModeStart && date < lastEnd
+    }
 
     var currentMinutes: Int {
         let cal = Calendar.current
@@ -117,7 +229,8 @@ struct Provider: TimelineProvider {
                 ClassItem(courseCode: "INT252", start: "10:20", end: "11:10", room: "37-902", type: "LEC", timeRange: "10:20 – 11:10", teacher: "Dr. Navneet Kaur", section: "G:0")
             ],
             isSunday: false,
-            exam: nil
+            exam: nil,
+            allExams: []
         )
     }
 
@@ -126,9 +239,21 @@ struct Provider: TimelineProvider {
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<TimetableEntry>) -> Void) {
-        let entry = loadData(for: Date())
-        // Refresh every 15 minutes or at next class start
-        let nextUpdate = Calendar.current.date(byAdding: .minute, value: 15, to: Date()) ?? Date()
+        let now = Date()
+        let entry = loadData(for: now)
+        var candidates: [Date] = []
+        if let fifteenMin = Calendar.current.date(byAdding: .minute, value: 15, to: now) {
+            candidates.append(fifteenMin)
+        }
+        if TimetableEntry.examModeStart > now {
+            candidates.append(TimetableEntry.examModeStart)
+        }
+        for ex in entry.allExams {
+            if let end = ex.endDate, end > now {
+                candidates.append(end)
+            }
+        }
+        let nextUpdate = candidates.min() ?? now.addingTimeInterval(900)
         let timeline = Timeline(entries: [entry], policy: .after(nextUpdate))
         completion(timeline)
     }
@@ -152,6 +277,14 @@ struct Provider: TimelineProvider {
             } catch {}
         }
 
+        var loadedAllExams: [ExamData] = []
+        if let allStr = defaults.string(forKey: "all_exams"),
+           let data = allStr.data(using: .utf8) {
+            do {
+                loadedAllExams = try JSONDecoder().decode([ExamData].self, from: data)
+            } catch {}
+        }
+
         let cal = Calendar.current
         let isSundayCal = cal.component(.weekday, from: date) == 1
         let isSundaySaved = defaults.bool(forKey: "is_sunday")
@@ -161,7 +294,8 @@ struct Provider: TimelineProvider {
             date: date,
             classes: loadedClasses,
             isSunday: isSunday,
-            exam: loadedExam
+            exam: loadedExam,
+            allExams: loadedAllExams
         )
     }
 }
@@ -204,17 +338,18 @@ struct SmallWidgetView: View {
 
             Spacer()
 
-            if let exam = entry.exam {
+            if let exam = (entry.isExamMode ? entry.remainingExams.first : entry.exam) {
                 // Exam State
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(exam.isToday ? "EXAM TODAY." : "EXAM TOMORROW.")
+                    Text(exam.statusTag(relativeTo: entry.date))
                         .font(.system(size: 9, weight: .bold))
                         .foregroundColor(.skedBlaze)
                     Text(exam.courseCode)
                         .font(.system(size: 18, weight: .black, design: .rounded))
                         .foregroundColor(.skedChalk)
                     if !exam.room.isEmpty && exam.room != "Seating Awaited" {
-                        Text("RM \(exam.room)")
+                        let seatSuffix = (!exam.seatNo.isEmpty && exam.seatNo != "Awaited") ? " • \(exam.seatNo)" : ""
+                        Text("RM \(exam.room)\(seatSuffix)")
                             .font(.system(size: 11, weight: .bold))
                             .foregroundColor(.skedSlate)
                     }
@@ -310,7 +445,9 @@ struct MediumWidgetView: View {
     let entry: Provider.Entry
 
     var headerSubtitle: String {
-        if let exam = entry.exam {
+        if entry.isExamMode && !entry.remainingExams.isEmpty {
+            return "EXAM SEATING • \(entry.remainingExams.count) LEFT"
+        } else if let exam = entry.exam {
             return "\(exam.examType) EXAM"
         } else if entry.isSunday {
             return "SUNDAY"
@@ -334,7 +471,78 @@ struct MediumWidgetView: View {
                     .foregroundColor(.skedSlate)
             }
 
-            if let exam = entry.exam {
+            if entry.isExamMode, let exam = entry.remainingExams.first {
+                // Exam Mode: Next Exam Spotlight + Upcoming Seating List
+                HStack(spacing: 10) {
+                    HStack(spacing: 8) {
+                        RoundedRectangle(cornerRadius: 2)
+                            .fill(Color.skedBlaze)
+                            .frame(width: 3.5)
+
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(exam.statusTag(relativeTo: entry.date))
+                                .font(.system(size: 9.5, weight: .bold))
+                                .foregroundColor(.skedBlaze)
+                            Text(exam.courseCode)
+                                .font(.system(size: 17, weight: .black, design: .rounded))
+                                .foregroundColor(.skedChalk)
+                            if !exam.room.isEmpty && exam.room != "Seating Awaited" {
+                                Text("RM \(exam.room)")
+                                    .font(.system(size: 11, weight: .bold))
+                                    .foregroundColor(.skedChalk)
+                            }
+                            if !exam.seatNo.isEmpty && exam.seatNo != "Awaited" {
+                                Text("Seat \(exam.seatNo)")
+                                    .font(.system(size: 10, weight: .bold))
+                                    .foregroundColor(.skedGreen)
+                            }
+                            Text(exam.timeSlot)
+                                .font(.system(size: 9.5, weight: .semibold))
+                                .foregroundColor(.skedBlaze)
+                        }
+                    }
+                    .padding(8)
+                    .background(Color.skedSlabElevated)
+                    .cornerRadius(8)
+
+                    VStack(alignment: .leading, spacing: 4) {
+                        let upcoming = Array(entry.remainingExams.dropFirst().prefix(3))
+                        if upcoming.isEmpty {
+                            Text("FINAL EXAM")
+                                .font(.system(size: 9, weight: .bold))
+                                .foregroundColor(.skedSlate)
+                            Text(exam.courseTitle)
+                                .font(.system(size: 10, weight: .semibold))
+                                .foregroundColor(.skedChalk)
+                                .lineLimit(2)
+                        } else {
+                            ForEach(upcoming) { nextEx in
+                                HStack(spacing: 6) {
+                                    Text(nextEx.shortDateLabel)
+                                        .font(.system(size: 9, weight: .semibold))
+                                        .foregroundColor(.skedSlate)
+                                        .frame(width: 36, alignment: .leading)
+                                    Text(nextEx.courseCode)
+                                        .font(.system(size: 10, weight: .bold))
+                                        .foregroundColor(.skedChalk)
+                                    Spacer()
+                                    if !nextEx.room.isEmpty && nextEx.room != "Seating Awaited" {
+                                        Text(nextEx.room)
+                                            .font(.system(size: 9.5, weight: .bold))
+                                            .foregroundColor(.skedBlaze)
+                                    }
+                                }
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 3)
+                                .background(Color.skedSlab)
+                                .cornerRadius(4)
+                            }
+                        }
+                        Spacer(minLength: 0)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+            } else if let exam = entry.exam {
                 // Exam Spotlight Mode
                 HStack(spacing: 12) {
                     // Left Accent Bar + Exam Info
@@ -346,7 +554,7 @@ struct MediumWidgetView: View {
                         VStack(alignment: .leading, spacing: 3) {
                             HStack(spacing: 6) {
                                 Circle().fill(Color.skedBlaze).frame(width: 6, height: 6)
-                                Text(exam.isToday ? "EXAM TODAY." : "EXAM TOMORROW.")
+                                Text((exam.isToday ?? false) ? "EXAM TODAY." : "EXAM TOMORROW.")
                                     .font(.system(size: 10, weight: .bold))
                                     .foregroundColor(.skedBlaze)
                                 Text("\(exam.examType) • \(exam.session.uppercased())")

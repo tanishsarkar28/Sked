@@ -12,6 +12,7 @@ class WidgetService {
     required bool isSunday,
     ExamItem? todayExam,
     ExamItem? tomorrowExam,
+    List<ExamItem> allExams = const [],
   }) async {
     try {
       await HomeWidget.setAppGroupId(appGroupId);
@@ -68,6 +69,23 @@ class WidgetService {
       } else {
         await HomeWidget.saveWidgetData<String?>('today_exam', null);
       }
+
+      final allExamsJsonList = allExams.map((e) => {
+        'courseCode': e.courseCode,
+        'courseTitle': e.courseTitle,
+        'dateStr': e.dateStr,
+        'timeSlot': e.timeSlot,
+        'session': e.session,
+        'examType': e.examType,
+        'room': e.room,
+        'seatNo': e.seatNo,
+        'reportingTime': e.reportingTime,
+        'isToday': e.getStatus() == ExamStatus.today,
+      }).toList();
+      await HomeWidget.saveWidgetData<String>(
+        'all_exams',
+        jsonEncode(allExamsJsonList),
+      );
 
       await HomeWidget.updateWidget(
         name: iOSWidgetName,
