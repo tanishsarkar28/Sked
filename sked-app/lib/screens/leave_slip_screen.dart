@@ -136,6 +136,13 @@ class _LeaveSlipScreenState extends State<LeaveSlipScreen> {
           if (syncRes.data.profile.name.isNotEmpty) {
             _profile = syncRes.data.profile;
           }
+        } else if (pass == null && syncRes is LeaveSyncExpired) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('UMS session expired — please re-sync from Dashboard'),
+              backgroundColor: SkedColors.dangerRed,
+            ),
+          );
         }
       });
     } catch (_) {} finally {
