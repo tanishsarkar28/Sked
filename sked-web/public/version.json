@@ -2,7 +2,7 @@
   "versionCode": 40,
   "versionName": "1.7.4",
   "minSupportedVersion": 1,
-  "releaseNotes": "• Fixed infinite login loop during exam datesheet & seating plan sync\n• Unified WebView User-Agent and session cookie handling for live UMS sessions\n• Added last-checked timestamp on Exam Radar empty state\n• Light mode toggle\n• Small bugs fixed",
+  "releaseNotes": "• Added Light & Dark mode toggle\n• Minor bug fixes & stability improvements",
   "apkUrl": "https://sked-gold.vercel.app/downloads/sked-android.apk",
   "ipaUrl": "https://sked-gold.vercel.app/downloads/sked-ios.ipa",
   "directDownloadUrl": "/downloads/sked-android.apk",
