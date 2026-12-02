@@ -68,3 +68,5 @@ device_widget.xml
 
 .vercel
 .env*
+
+.vercelignore
