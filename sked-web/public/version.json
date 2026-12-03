@@ -1,13 +1,13 @@
 {
-  "versionCode": 40,
-  "versionName": "1.7.4",
+  "versionCode": 41,
+  "versionName": "1.7.5",
   "minSupportedVersion": 1,
   "releaseNotes": "• Added Light & Dark mode toggle\n• Minor bug fixes & stability improvements",
   "apkUrl": "https://sked-gold.vercel.app/downloads/sked-android.apk",
   "ipaUrl": "https://sked-gold.vercel.app/downloads/sked-ios.ipa",
   "directDownloadUrl": "/downloads/sked-android.apk",
   "directIpaDownloadUrl": "/downloads/sked-ios.ipa",
-  "fileSize": "14.3 MB",
+  "fileSize": "4.1 MB",
   "ipaFileSize": "7.6 MB",
-  "updatedAt": "2026-12-02"
+  "updatedAt": "2026-12-03"
 }
