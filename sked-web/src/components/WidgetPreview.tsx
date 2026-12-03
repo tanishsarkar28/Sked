@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Badge } from '@/components/ui/badge';
 import { useTheme } from '@/context/ThemeContext';
 
 export const WidgetPreview: React.FC = () => {
@@ -70,9 +69,6 @@ export const WidgetPreview: React.FC = () => {
   return (
     <section id="widget" className="py-24 px-6 max-w-7xl mx-auto border-t border-[#E4E4E7] dark:border-[#252525] transition-colors duration-300">
       <div className="text-center mb-16 space-y-4">
-        <Badge variant="secondary" className="bg-black/[0.04] dark:bg-white/[0.06] text-[#FF6B1A] border border-black/10 dark:border-white/15 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.25)] font-mono text-xs py-1 px-3.5 rounded-full">
-          HOME SCREEN GLANCE WIDGET
-        </Badge>
         <h2 className="text-4xl sm:text-5xl font-bold font-['Barlow_Condensed'] text-[#09090B] dark:text-[#E8E6E3] tracking-wide transition-colors duration-300">
           YOUR TIMETABLE. AT A GLANCE<span className="text-[#FF6B1A]">.</span>
         </h2>

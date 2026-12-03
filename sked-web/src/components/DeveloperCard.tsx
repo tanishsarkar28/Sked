@@ -1,6 +1,5 @@
 import React from 'react';
 import { Card } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { ExternalLink, Heart } from 'lucide-react';
 import { InstagramIcon, LinkedInIcon, GitHubIcon } from './BrandIcons';
 
@@ -32,9 +31,6 @@ export const DeveloperCard: React.FC = () => {
   return (
     <section id="developer" className="py-24 px-6 max-w-4xl mx-auto border-t border-[#E4E4E7] dark:border-[#252525] transition-colors duration-300">
       <div className="text-center mb-12 space-y-3">
-        <Badge variant="secondary" className="bg-black/[0.04] dark:bg-white/[0.06] text-[#FF6B1A] border border-black/10 dark:border-white/15 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.25)] font-mono text-xs py-1 px-3.5 rounded-full">
-          CREATOR & MAINTAINER
-        </Badge>
         <h2 className="text-4xl font-bold font-['Barlow_Condensed'] text-[#09090B] dark:text-[#E8E6E3] tracking-wide transition-colors duration-300">
           MEET THE DEVELOPER<span className="text-[#FF6B1A]">.</span>
         </h2>
@@ -59,9 +55,6 @@ export const DeveloperCard: React.FC = () => {
               <h3 className="text-2xl font-bold font-['Barlow_Condensed'] text-[#09090B] dark:text-[#E8E6E3] tracking-wide transition-colors duration-300">
                 TANISH SARKAR
               </h3>
-              <span className="text-xs font-mono text-[#FF6B1A] border border-[#FF6B1A]/30 bg-[#FF6B1A]/10 px-2 py-0.5 rounded-full">
-                B.TECH CSE • LPU
-              </span>
             </div>
             <p className="text-sm text-[#71717A] dark:text-[#7A7774] max-w-md transition-colors duration-300">
               Full-Stack & Mobile Developer specializing in high-performance Android Jetpack Compose, Flutter, and minimalist design systems.

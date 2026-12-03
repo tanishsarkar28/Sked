@@ -174,9 +174,6 @@ export const LiveMockup: React.FC = () => {
   return (
     <section id="preview" className="py-24 px-6 max-w-7xl mx-auto border-t border-[#E4E4E7] dark:border-[#252525] transition-colors duration-300">
       <div className="text-center mb-16 space-y-4">
-        <Badge variant="secondary" className="bg-[#FF6B1A]/10 text-[#FF6B1A] border-[#FF6B1A]/30 font-mono text-xs">
-          INTERACTIVE APP & DASHBOARD PREVIEW
-        </Badge>
         <h2 className="text-4xl sm:text-5xl font-bold font-['Barlow_Condensed'] text-[#09090B] dark:text-[#E8E6E3] tracking-wide transition-colors duration-300">
           2×2 QUICK ACCESS & DEPARTURES BOARD<span className="text-[#FF6B1A]">.</span>
         </h2>
